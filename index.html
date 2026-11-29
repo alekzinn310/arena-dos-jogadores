@@ -7,215 +7,126 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
         body { background: linear-gradient(135deg, #1a1a2e, #16213e); color: #fff; min-height: 100vh; }
-        .tela-login { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
-        .tela-login.escondida { display: none; }
-        .login-logo { font-size: 70px; margin-bottom: 30px; }
-        .login-card { background: #252547; padding: 30px; border-radius: 15px; border: 2px solid #ffd700; width: 100%; max-width: 380px; }
-        .login-card h2 { text-align: center; color: #ffd700; margin-bottom: 25px; }
-        .grupo-input { margin-bottom: 18px; }
-        .grupo-input label { display: block; margin-bottom: 6px; color: #ddd; font-size: 14px; }
-        .grupo-input input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #444; background: #121224; color: #fff; font-size: 15px; outline: none; }
-        .btn-login { width: 100%; padding: 12px; background: #ffd700; color: #000; font-weight: bold; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
-        .login-texto { text-align: center; margin-top: 20px; font-size: 14px; color: #888; }
-        .login-link { color: #ffd700; cursor: pointer; text-decoration: underline; }
-        .mensagem-erro { color: #ff6b6b; font-size: 12px; margin-top: 4px; display: none; }
-        .cabecalho { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: #1e1e38; border-bottom: 2px solid #ffd700; position: sticky; top: 0; display: none; }
-        .cabecalho.visivel { display: flex; }
-        .esq { display: flex; align-items: center; gap: 10px; }
-        .avatar { width: 40px; height: 40px; background: #ffd700; color: #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; }
-        .nome-user { font-size: 15px; color: #ffd700; font-weight: 600; }
-        .btn-sair { background: #dc3545; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; }
+        
+        /* TELA LOGIN */
+        .tela-login {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 20px;
+        }
+        .tela-login.escondida { display: none !important; }
+        .icone { font-size: 70px; margin-bottom: 30px; }
+        .caixa {
+            background: #252547; padding: 30px; border-radius: 15px; border: 2px solid #ffd700;
+            width: 100%; max-width: 380px;
+        }
+        .caixa h2 { text-align: center; color: #ffd700; margin-bottom: 25px; }
+        .campo { margin-bottom: 15px; }
+        .campo label { display: block; margin-bottom: 6px; color: #ddd; font-size: 14px; }
+        .campo input {
+            width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #444;
+            background: #121224; color: #fff; font-size: 15px;
+        }
+        .botao {
+            width: 100%; padding: 12px; background: #ffd700; color: #000; font-weight: bold;
+            border: none; border-radius: 8px; font-size: 16px; cursor: pointer;
+        }
+        .link { text-align: center; margin-top: 20px; font-size: 14px; color: #888; }
+        .link span { color: #ffd700; cursor: pointer; text-decoration: underline; }
+        
+        /* ARENA */
         .tela-arena { max-width: 480px; margin: 30px auto; padding: 20px; display: none; }
         .tela-arena.ativa { display: block; }
-        .tela-arena h1 { text-align: center; color: #ffd700; margin-bottom: 30px; font-size: 32px; }
-        .bemvindo { text-align: center; color: #aaa; margin-bottom: 30px; }
-        .jogos { display: flex; flex-direction: column; gap: 20px; }
-        .jogo-card { padding: 25px; border-radius: 15px; display: flex; align-items: center; gap: 15px; cursor: pointer; border: 3px solid transparent; }
-        .jogo-card:hover { border-color: #ffd700; }
-        .truco { background: linear-gradient(135deg, #2e8b57, #20b2aa); }
-        .domino { background: linear-gradient(135deg, #8b4513, #cd853f); opacity: 0.7; }
-        .jogo-icone { font-size: 45px; }
-        .jogo-nome { font-size: 20px; font-weight: bold; margin-bottom: 4px; }
-        .jogo-desc { font-size: 13px; opacity: 0.9; }
-        .tela-truco { max-width: 500px; margin: 0 auto; padding: 15px; display: none; }
-        .tela-truco.ativa { display: block; }
-        .tela-truco h2 { text-align: center; color: #ffd700; margin-bottom: 15px; }
-        .placar { display: flex; justify-content: space-between; padding: 15px; background: rgba(0,0,0,0.4); border-radius: 10px; margin-bottom: 20px; text-align: center; }
-        .placar span { font-size: 28px; font-weight: bold; color: #ffd700; }
-        .mesa { width: 380px; height: 380px; margin: 0 auto; background: linear-gradient(145deg, #8b5a2b, #a0683c); border: 10px solid #5c3317; border-radius: 12px; position: relative; }
-        .mesa-int { position: absolute; top: 15px; left: 15px; right: 15px; bottom: 15px; background: #256638; border-radius: 6px; }
-        .jog-pos { position: absolute; text-align: center; }
-        .jog-cima { top: -45px; left: 50%; transform: translateX(-50%); }
-        .jog-baixo { bottom: -45px; left: 50%; transform: translateX(-50%); }
-        .jog-esq { left: -55px; top: 50%; transform: translateY(-50%); }
-        .jog-dir { right: -55px; top: 50%; transform: translateY(-50%); }
-        .jog-avatar { width: 38px; height: 38px; background: #ffd700; color: #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 3px; font-weight: bold; }
-        .jog-nome { font-size: 11px; color: #ddd; }
-        .carta { width: 55px; height: 80px; background: #fff; color: #000; border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: bold; cursor: pointer; }
-        .carta-costas { background: #2c3e50; color: transparent; }
-        .minhas-cartas { display: flex; justify-content: center; gap: 8px; margin-top: 15px; flex-wrap: wrap; }
-        .msg { text-align: center; padding: 10px; background: rgba(0,0,0,0.5); border-radius: 8px; margin: 12px 0; font-size: 14px; min-height: 40px; }
-        .botoes { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-        .btn { padding: 10px 16px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
-        .btn-truco { background: #ffd700; color: #000; }
-        .btn-nova { background: #4169e1; color: #fff; }
-        .btn-voltar { background: #555; color: #fff; font-size: 13px; }
-        .escondido { display: none !important; }
+        .tela-arena h1 { text-align: center; color: #ffd700; margin-bottom: 30px; font-size: 28px; }
+        .jogo {
+            padding: 25px; border-radius: 15px; background: linear-gradient(135deg, #2e8b57, #20b2aa);
+            display: flex; align-items: center; gap: 15px; cursor: pointer; margin-bottom: 20px;
+        }
+        .jogo span { font-size: 40px; }
+        .jogo h3 { font-size: 20px; margin-bottom: 5px; }
+        .jogo p { font-size: 14px; opacity: 0.9; }
+        .sair { text-align: center; margin-top: 30px; }
+        .sair button { background: #555; color: #fff; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; }
     </style>
 </head>
 <body>
+
+<!-- TELA LOGIN -->
 <div class="tela-login" id="telaLogin">
-    <div class="login-logo">⚔️</div>
-    <div class="login-card">
-        <h2 id="tituloForm">Entrar</h2>
-        <div class="grupo-input">
-            <label>📧 Seu e-mail</label>
-            <input type="email" id="inpEmail" placeholder="seuemail@exemplo.com">
-            <div class="mensagem-erro" id="erroEmail">Digite um e-mail válido</div>
+    <div class="icone">⚔️</div>
+    <div class="caixa">
+        <h2 id="titulo">Entrar</h2>
+        <div class="campo">
+            <label>E-mail</label>
+            <input type="email" id="email" placeholder="seuemail@exemplo.com">
         </div>
-        <div class="grupo-input" id="divNome" style="display:none;">
-            <label>👤 Seu nome</label>
-            <input type="text" id="inpNome" placeholder="Digite seu nome">
+        <div class="campo" id="caixaNome" style="display:none;">
+            <label>Seu nome</label>
+            <input type="text" id="nome" placeholder="Digite seu nome">
         </div>
-        <button class="btn-login" onclick="entrar()">Entrar</button>
-        <p class="login-texto" id="txtRodape">Não tem conta? <span class="login-link" onclick="mostrarCad()">Criar conta</span></p>
+        <button class="botao" id="botaoPrincipal" onclick="clicouBotao()">Entrar</button>
+        <div class="link" id="textoRodape">
+            Não tem conta? <span onclick="mostrarCadastro()">Criar conta</span>
+        </div>
     </div>
 </div>
-<header class="cabecalho" id="cabecalho">
-    <div class="esq"><div class="avatar" id="cabAvatar">J</div><div><div class="nome-user" id="cabNome">Jogador</div></div></div>
-    <h2 style="color:#ffd700;font-size:18px;">ARENA DOS JOGADORES</h2>
-    <button class="btn-sair" onclick="sair()">Sair</button>
-</header>
-<main class="tela-arena" id="telaArena">
-    <h1>⚔️ ARENA DOS JOGADORES</h1>
-    <p class="bemvindo" id="bemvindo">Bem-vindo! Escolha seu jogo</p>
-    <div class="jogos">
-        <div class="jogo-card truco" onclick="abrirTruco()">
-            <div class="jogo-icone">🃏</div>
-            <div><div class="jogo-nome">TRUCO PAULISTA</div><div class="jogo-desc">Jogue com sua equipe!</div></div>
-        </div>
-        <div class="jogo-card domino"><div class="jogo-icone">🁣</div><div><div class="jogo-nome">DOMINÓ</div><div class="jogo-desc">Em breve!</div></div></div>
-    </div>
-</main>
-<section class="tela-truco" id="telaTruco">
-    <h2>🃏 TRUCO PAULISTA</h2>
-    <div class="placar">
-        <div><div>Sua Equipe</div><span id="ptsMe">0</span></div>
-        <div><div>Rodada</div><div id="nRod">1/3</div></div>
-        <div><div>Adversários</div><span id="ptsAd">0</span></div>
-    </div>
-    <div class="mesa">
-        <div class="mesa-int"></div>
-        <div class="jog-pos jog-cima"><div class="jog-avatar">🤖</div><div class="jog-nome">Jogador 2</div><div class="minhas-cartas"><div class="carta carta-costas">🂠</div><div class="carta carta-costas">🂠</div><div class="carta carta-costas">🂠</div></div></div>
-        <div class="jog-pos jog-esq"><div class="jog-avatar">👤</div><div class="jog-nome">Jogador 3</div></div>
-        <div class="jog-pos jog-dir"><div class="jog-avatar">👤</div><div class="jog-nome">Jogador 4</div></div>
-    </div>
-    <div class="minhas-cartas" id="minhaMao"><p style="width:100%;text-align:center;font-size:13px;color:#888;">Suas cartas:</p></div>
-    <div class="msg" id="msgJogo">Bem-vindo!</div>
-    <div class="botoes">
-        <button class="btn btn-truco" onclick="truco()">TRUCO!</button>
-        <button class="btn btn-nova" onclick="novaRod()">Nova Partida</button>
-        <button class="btn btn-voltar" onclick="voltarArena()">Voltar</button>
-    </div>
-</section>
-<script>
-let nomeUsuario = '', ehCadastro = false, pontosMe = 0, pontosAd = 0, rodada = 1;
-let minhaMao = [], baralho = [];
-const naipes = ['♠','♥','♦','♣'], valores = ['4','5','6','7','Q','J','K','A','2','3'];
 
-function mostrarCad() {
-    ehCadastro = true;
-    document.getElementById('tituloForm').textContent = 'Criar Conta';
-    document.querySelector('.btn-login').textContent = 'Criar Conta';
-    document.getElementById('divNome').style.display = 'block';
-    document.getElementById('txtRodape').innerHTML = 'Já tem conta? <span class="login-link" onclick="mostrarLog()">Entrar</span>';
+<!-- ARENA -->
+<div class="tela-arena" id="telaArena">
+    <h1>⚔️ ARENA DOS JOGADORES</h1>
+    <div class="jogo" onclick="alert('Jogo em construção!')">
+        <span>🃏</span>
+        <div>
+            <h3>TRUCO PAULISTA</h3>
+            <p>Jogue com sua equipe!</p>
+        </div>
+    </div>
+    <div class="sair">
+        <button onclick="sair()">Sair</button>
+    </div>
+</div>
+
+<script>
+let modoCadastro = false;
+
+function mostrarCadastro() {
+    modoCadastro = true;
+    document.getElementById('titulo').textContent = 'Criar Conta';
+    document.getElementById('botaoPrincipal').textContent = 'Criar Conta';
+    document.getElementById('caixaNome').style.display = 'block';
+    document.getElementById('textoRodape').innerHTML = 'Já tem conta? <span onclick="mostrarLogin()">Entrar</span>';
 }
-function mostrarLog() {
-    ehCadastro = false;
-    document.getElementById('tituloForm').textContent = 'Entrar';
-    document.querySelector('.btn-login').textContent = 'Entrar';
-    document.getElementById('divNome').style.display = 'none';
-    document.getElementById('txtRodape').innerHTML = 'Não tem conta? <span class="login-link" onclick="mostrarCad()">Criar conta</span>';
+
+function mostrarLogin() {
+    modoCadastro = false;
+    document.getElementById('titulo').textContent = 'Entrar';
+    document.getElementById('botaoPrincipal').textContent = 'Entrar';
+    document.getElementById('caixaNome').style.display = 'none';
+    document.getElementById('textoRodape').innerHTML = 'Não tem conta? <span onclick="mostrarCadastro()">Criar conta</span>';
 }
-function entrar() {
-    let email = document.getElementById('inpEmail').value.trim();
-    if (!email.includes('@') || !email.includes('.')) {
-        document.getElementById('erroEmail').style.display = 'block';
+
+function clicouBotao() {
+    const email = document.getElementById('email').value;
+    if (!email || !email.includes('@')) {
+        alert('Digite um e-mail válido!');
         return;
     }
-    document.getElementById('erroEmail').style.display = 'none';
-    nomeUsuario = ehCadastro ? (document.getElementById('inpNome').value.trim() || 'Jogador') : (localStorage.getItem('nomeUser') || 'Jogador');
-    localStorage.setItem('nomeUser', nomeUsuario);
+    
+    let nome = 'Jogador';
+    if (modoCadastro) {
+        nome = document.getElementById('nome').value || 'Jogador';
+    }
+    
     document.getElementById('telaLogin').classList.add('escondida');
-    document.getElementById('cabecalho').classList.add('visivel');
     document.getElementById('telaArena').classList.add('ativa');
-    document.getElementById('bemvindo').textContent = `Bem-vindo, ${nomeUsuario}! Escolha seu jogo`;
-    document.getElementById('cabNome').textContent = nomeUsuario;
-    document.getElementById('cabAvatar').textContent = nomeUsuario.charAt(0).toUpperCase();
 }
+
 function sair() {
     document.getElementById('telaArena').classList.remove('ativa');
-    document.getElementById('telaTruco').classList.remove('ativa');
-    document.getElementById('cabecalho').classList.remove('visivel');
     document.getElementById('telaLogin').classList.remove('escondida');
-    document.getElementById('inpEmail').value = '';
-    document.getElementById('inpNome').value = '';
-    mostrarLog();
-}
-function abrirTruco() {
-    document.getElementById('telaArena').classList.remove('ativa');
-    document.getElementById('telaTruco').classList.add('ativa');
-    iniciarJogo();
-}
-function voltarArena() {
-    document.getElementById('telaTruco').classList.remove('ativa');
-    document.getElementById('telaArena').classList.add('ativa');
-}
-function iniciarJogo() {
-    pontosMe = 0; pontosAd = 0; rodada = 1;
-    atualizarPlacar(); criarBaralho(); embaralhar(); darCartas();
-    document.getElementById('msgJogo').textContent = 'Escolha uma carta para jogar!';
-}
-function criarBaralho() { baralho = []; for(let n of naipes) for(let v of valores) baralho.push({v:v, n:n}); }
-function embaralhar() { for(let i=baralho.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[baralho[i],baralho[j]]=[baralho[j],baralho[i]];} }
-function darCartas() { minhaMao = []; for(let i=0;i<3;i++) minhaMao.push(baralho.pop()); mostrarMao(); }
-function mostrarMao() {
-    const div = document.getElementById('minhaMao');
-    div.innerHTML = '<p style="width:100%;text-align:center;font-size:13px;color:#888;">Suas cartas — toque para jogar:</p>';
-    minhaMao.forEach((carta, idx) => {
-        const el = document.createElement('div');
-        el.className = 'carta';
-        el.innerHTML = `<b>${carta.v}</b>${carta.n}`;
-        el.onclick = () => jogar(idx);
-        div.appendChild(el);
-    });
-}
-function jogar(idx) {
-    const carta = minhaMao[idx];
-    document.getElementById('msgJogo').textContent = `Você jogou: ${carta.v}${carta.n}`;
-    minhaMao.splice(idx, 1);
-    mostrarMao();
-    setTimeout(() => {
-        if (minhaMao.length === 0) {
-            rodada++;
-            if (rodada > 3) {
-                let res = pontosMe > pontosAd ? '🏆 VOCÊ VENCEU!' : pontosAd > pontosMe ? '😔 Você perdeu!' : '🤝 Empate!';
-                document.getElementById('msgJogo').textContent = res + ' Clique em Nova Partida!';
-            } else {
-                darCartas();
-                document.getElementById('msgJogo').textContent = `Rodada ${rodada}!`;
-            }
-        } else {
-            document.getElementById('msgJogo').textContent = 'Sua vez!';
-        }
-    }, 1500);
-}
-function truco() { document.getElementById('msgJogo').textContent = '🤫 TRUCO!'; }
-function novaRod() { iniciarJogo(); document.getElementById('msgJogo').textContent = '🔄 Nova partida!'; }
-function atualizarPlacar() {
-    document.getElementById('ptsMe').textContent = pontosMe;
-    document.getElementById('ptsAd').textContent = pontosAd;
-    document.getElementById('nRod').textContent = `${rodada}/3`;
+    document.getElementById('email').value = '';
+    document.getElementById('nome').value = '';
+    mostrarLogin();
 }
 </script>
 </body>

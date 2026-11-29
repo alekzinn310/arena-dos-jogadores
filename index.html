@@ -503,24 +503,33 @@
 <!-- TELA JOGOS -->
 <div id="tela-jogos" class="tela">
     <span class="voltar" onclick="sair()">← Sair</span>
-    <h2 class="jogos-titulo">🎮 Escolha seu Jogo</h2>
+    <h2 class="jogos-titulo" style="font-size: 28px; margin: 30px 0 50px;">🎮 Escolha seu Jogo</h2>
     
     <div class="jogos-grid">
-        <div class="jogo-card truco" onclick="abrirJogo('Truco')">
-            <div class="jogo-icone">🃏</div>
-            <div class="jogo-nome">TRUCO</div>
-            <div class="jogo-desc">Jogue com seu parceiro!</div>
+        <div class="jogo-card truco" onclick="abrirJogo('Truco')" style="
+            background: linear-gradient(135deg, #0f4d2c, #166534);
+            border: 3px solid #4ade80;
+            padding: 35px 25px;
+        ">
+            <div style="font-size: 80px; margin-bottom: 20px;">🃏</div>
+            <div style="font-size: 28px; font-weight: bold; color: #fcd34d; margin-bottom: 8px;">TRUCO</div>
+            <div style="font-size: 16px; color: #bbf7d0;">Jogue truco com parceiros e adversários</div>
         </div>
         
-        <div class="jogo-card dominó" onclick="abrirJogo('Dominó')">
-            <div class="jogo-icone">🀄</div>
-            <div class="jogo-nome">DOMINÓ</div>
-            <div class="jogo-desc">Estratégia e diversão!</div>
+        <div class="jogo-card dominó" onclick="abrirJogo('Dominó')" style="
+            background: linear-gradient(135deg, #372474, #2e1065);
+            border: 3px solid #c4b5fd;
+            padding: 35px 25px;
+        ">
+            <div style="font-size: 80px; margin-bottom: 20px;">🀄</div>
+            <div style="font-size: 28px; font-weight: bold; color: #c4b5fd; margin-bottom: 8px;">DOMINÓ</div>
+            <div style="font-size: 16px; color: #ddd6fe;">Em breve novas salas e partidas</div>
         </div>
     </div>
     
-    <p class="mais-jogos-texto">Mais jogos em breve... 🚀</p>
+    <p class="mais-jogos-texto" style="margin-top: 40px; font-size: 16px;">Mais jogos em breve... 🚀</p>
 </div>
+
 
 <!-- TELA PERFIL -->
 <div id="tela-perfil" class="tela">

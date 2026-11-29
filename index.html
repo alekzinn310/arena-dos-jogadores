@@ -645,3 +645,41 @@
                 const el = document.createElement('div');
                 el.className = 'carta carta-minha';
                 el.innerHTML = `<span>${carta.valor}</span><span style="font
+    });
+}
+function jogar(idx) {
+    const carta = minhaMao[idx];
+    document.getElementById('msgJogo').textContent = `Você jogou: ${carta.v}${carta.n}`;
+    minhaMao.splice(idx, 1);
+    mostrarMao();
+    
+    setTimeout(() => {
+        if (minhaMao.length === 0) {
+            rodada++;
+            if (rodada > 3) {
+                let res = pontosMe > pontosAd ? '🏆 VOCÊ VENCEU!' : pontosAd > pontosMe ? '😔 Você perdeu!' : '🤝 Empate!';
+                document.getElementById('msgJogo').textContent = res + ' Clique em Nova Partida para jogar de novo!';
+            } else {
+                darCartas();
+                document.getElementById('msgJogo').textContent = `Rodada ${rodada}! Suas cartas foram distribuídas.`;
+            }
+        } else {
+            document.getElementById('msgJogo').textContent = 'Adversário jogou. Sua vez!';
+        }
+    }, 1500);
+}
+function truco() {
+    document.getElementById('msgJogo').textContent = '🤫 TRUCO! — Aguardando resposta...';
+}
+function novaRod() {
+    iniciarJogo();
+    document.getElementById('msgJogo').textContent = '🔄 Nova partida! Boa sorte!';
+}
+function atualizarPlacar() {
+    document.getElementById('ptsMe').textContent = pontosMe;
+    document.getElementById('ptsAd').textContent = pontosAd;
+    document.getElementById('nRod').textContent = `${rodada}/3`;
+}
+</script>
+</body>
+</html>

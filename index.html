@@ -253,4 +253,294 @@
         <div style="color: #888; font-size: 12px; margin-bottom: 5px;">Reações:</div>
         <button style="background: none; border: none; font-size: 22px; cursor: pointer; margin: 0 3px;" onclick="enviarEmoji('😂')">😂</button>
         <button style="background: none; border: none; font-size: 22px; cursor: pointer; margin: 0 3px;" onclick="enviarEmoji('😤')">😤</button>
+        <button style="background: none; border: none; font-size: 22px; cursor: pointer; margin: 0 3px;" onclick="enviarEmoji('👏')">👏</button>
+        <button style="background: none; border: none; font-size: 22px; cursor: pointer; margin: 0 3px;" onclick="enviarEmoji('🔥')">🔥</button>
+        <button style="background: none; border: none; font-size: 22px; cursor: pointer; margin: 0 3px;" onclick="enviarEmoji('😎')">😎</button>
+    </div>
+    <div id="emoji-exibido" style="font-size: 32px; text-align: center; margin-top: 5px; min-height: 40px;"></div>
+</div>
+
+<div id="msg-truco" class="mensagem" style="max-width: 500px; margin: 10px auto;"></div>
+
+</div>
+
+<!-- Tela Dominó -->
+<div id="area-domino" style="display: none;">
+    <p style="text-align: center; color: #888; padding: 30px;">🀄 Em breve! O jogo de Dominó está chegando!</p>
+</div>
+
+</div>
+
+<script>
+// Versão simples primeiro - sem precisar do Supabase configurado
+
+function mostrarTela(nomeTela) {
+    document.querySelectorAll('.tela').forEach(t => t.classList.remove('ativa'));
+    document.getElementById(nomeTela).classList.add('ativa');
+}
+
+function mensagem(id, texto, tipo) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.display = 'block';
+    el.className = 'mensagem ' + tipo;
+    el.textContent = texto;
+    setTimeout(function() { el.style.display = 'none'; }, 5000);
+}
+
+let usuarioLogado = null;
+
+function fazerCadastro() {
+    const email = document.getElementById('cadastro-email').value;
+    const senha = document.getElementById('cadastro-senha').value;
+    const msgId = 'msg-cadastro';
+    
+    if (!email || senha.length < 6) {
+        mensagem(msgId, '⚠️ Preencha todos os campos (senha com pelo menos 6 caracteres)', 'aviso');
+        return;
+    }
+    
+    localStorage.setItem('usuario_email', email);
+    localStorage.setItem('usuario_senha', senha);
+    
+    mensagem(msgId, '✅ Conta criada com sucesso! Faça login.', 'sucesso');
+    document.getElementById('cadastro-email').value = '';
+    document.getElementById('cadastro-senha').value = '';
+    
+    setTimeout(function() { mostrarTela('tela-login'); }, 1500);
+}
+
+function fazerLogin() {
+    const email = document.getElementById('login-email').value;
+    const senha = document.getElementById('login-senha').value;
+    const msgId = 'msg-login';
+    
+    const salvoEmail = localStorage.getItem('usuario_email');
+    const salvoSenha = localStorage.getItem('usuario_senha');
+    
+    if (!email || !senha) {
+        mensagem(msgId, '⚠️ Preencha e-mail e senha', 'aviso');
+        return;
+    }
+    
+    if (email === salvoEmail && senha === salvoSenha) {
+        usuarioLogado = email;
+        document.getElementById('perfil-email').textContent = email;
+        mensagem(msgId, '✅ Bem-vindo de volta!', 'sucesso');
+        setTimeout(function() { mostrarTela('tela-jogos'); }, 1000);
+    } else {
+        mensagem(msgId, '❌ E-mail ou senha incorretos', 'erro');
+    }
+}
+
+function sair() {
+    usuarioLogado = null;
+    mostrarTela('tela-principal');
+}
+
+function abrirJogo(nomeJogo) {
+    document.getElementById('jogo-nome').textContent = nomeJogo;
+    document.getElementById('tela-jogo').style.display = 'none';
+    document.getElementById('area-domino').style.display = 'none';
+    
+    if (nomeJogo === 'Truco') {
+        document.getElementById('tela-jogo').style.display = 'block';
+        novaPartida();
+    } else if (nomeJogo === 'Dominó') {
+        document.getElementById('area-domino').style.display = 'block';
+    }
+    mostrarTela('tela-jogo');
+}
+
+const cartasNomes = ['4', '5', '6', '7', 'Q', 'J', 'K', 'A', '2', '3'];
+const naipes = [
+    {nome: '♦️', nomeCompleto: 'Ouros', valorNaipe: 1},
+    {nome: '♠️', nomeCompleto: 'Espadas', valorNaipe: 2},
+    {nome: '♥️', nomeCompleto: 'Copas', valorNaipe: 3},
+    {nome: '♣️', nomeCompleto: 'Paus', valorNaipe: 4}
+];
+
+const valorCartas = {'4':1, '5':2, '6':3, '7':4, 'Q':5, 'J':6, 'K':7, 'A':8, '2':9, '3':10};
+
+const manilhas = {
+    '4♣️': 14,
+    '4♥️': 13,
+    '4♠️': 12,
+    '4♦️': 11
+};
+
+let jogo = {
+    pontosNos: 0,
+    pontosEles: 0,
+    rodadaAtual: 0,
+    vitoriasRodadaNos: 0,
+    vitoriasRodadaEles: 0,
+    cartasJogador: [],
+    cartaJogadaEscolhida: null,
+    valorPartida: 1,
+    pedindoAumento: false,
+    jogoAtivo: false
+};
+
+function criarBaralho() {
+    let baralho = [];
+    for (let n of naipes) {
+        for (let c of cartasNomes) {
+            let idCarta = c + n.nome;
+            let forca = manilhas[idCarta] || valorCartas[c];
+            baralho.push({
+                id: idCarta,
+                numero: c,
+                naipe: n.nome,
+                valor: forca,
+                valorNaipe: n.valorNaipe
+            });
+        }
+    }
+    return embaralhar(baralho);
+}
+
+function embaralhar(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
+
+function atualizarPlacar() {
+    document.getElementById('placar-voces').textContent = jogo.pontosNos;
+    document.getElementById('placar-eles').textContent = jogo.pontosEles;
+    document.getElementById('num-rodada').textContent = jogo.rodadaAtual + 1;
+}
+
+function novaPartida() {
+    jogo.rodadaAtual = 0;
+    jogo.vitoriasRodadaNos = 0;
+    jogo.vitoriasRodadaEles = 0;
+    jogo.valorPartida = 1;
+    jogo.pedindoAumento = false;
+    jogo.jogoAtivo = true;
+    jogo.cartaJogadaEscolhida = null;
+    
+    document.getElementById('sua-carta-mesa').textContent = '';
+    document.getElementById('carta-oponente-mesa').textContent = '';
+    document.getElementById('mensagem-mesa').textContent = 'Sua vez! Escolha uma carta.';
+    
+    distribuirCartas();
+    atualizarPlacar();
+}
+
+function distribuirCartas() {
+    let baralho = criarBaralho();
+    jogo.cartasJogador = baralho.slice(0, 3);
+    
+    let container = document.getElementById('suas-cartas');
+    container.innerHTML = '';
+    
+    jogo.cartasJogador.forEach(function(carta, indice) {
+        let el = document.createElement('div');
+        el.className = 'carta-jogador';
+        el.textContent = carta.id;
+        el.onclick = function() { jogarCarta(indice); };
+        container.appendChild(el);
+    });
+}
+
+function jogarCarta(indice) {
+    if (!jogo.jogoAtivo) {
+        document.getElementById('mensagem-mesa').textContent = 'Clique em "Nova Partida" primeiro!';
+        return;
+    }
+    if (jogo.cartaJogadaEscolhida !== null) return;
+
+    let minhaCarta = jogo.cartasJogador[indice];
+    
+    let cartaCompValor = Math.floor(Math.random() * 10) + 1;
+    let cartaCompNaipe = naipes[Math.floor(Math.random() * 4)];
+    let cartaCompId = cartasNomes[cartaCompValor - 1] + cartaCompNaipe.nome;
+    let cartaCompForca = manilhas[cartaCompId] || valorCartas[cartasNomes[cartaCompValor - 1]];
+    
+    document.getElementById('sua-carta-mesa').textContent = minhaCarta.id;
+    document.getElementById('carta-oponente-mesa').textContent = cartaCompId;
+    
+    let resultado = '';
+    if (minhaCarta.valor > cartaCompForca) {
+        jogo.vitoriasRodadaNos++;
+        resultado = '✅ Você ganhou a rodada! ' + minhaCarta.id + ' venceu ' + cartaCompId;
+    } else if (minhaCarta.valor < cartaCompForca) {
+        jogo.vitoriasRodadaEles++;
+        resultado = '❌ Você perdeu a rodada! ' + cartaCompId + ' venceu ' + minhaCarta.id;
+    } else {
+        resultado = '🤝 Empate! ' + minhaCarta.id + ' = ' + cartaCompId;
+    }
+    
+    document.getElementById('mensagem-mesa').textContent = resultado;
+    jogo.cartaJogadaEscolhida = indice;
+    
+    setTimeout(function() { verificarFimRodada(); }, 1500);
+}
+
+function verificarFimRodada() {
+    jogo.rodadaAtual++;
+    jogo.cartaJogadaEscolhida = null;
+    
+    if (jogo.vitoriasRodadaNos >= 2) {
+        jogo.pontosNos += jogo.valorPartida;
+        mensagem('msg-truco', '🎉 Você ganhou a partida! +' + jogo.valorPartida + ' ponto(s)', 'sucesso');
+        jogo.jogoAtivo = false;
+    } else if (jogo.vitoriasRodadaEles >= 2) {
+        jogo.pontosEles += jogo.valorPartida;
+        mensagem('msg-truco', '😞 Você perdeu! Oponente ganhou ' + jogo.valorPartida + ' ponto(s)', 'erro');
+        jogo.jogoAtivo = false;
+    } else if (jogo.rodadaAtual >= 3) {
+        jogo.jogoAtivo = false;
+        mensagem('msg-truco', 'Partida encerrada! Clique em Nova Partida', 'info');
+    } else {
+        document.getElementById('mensagem-mesa').textContent = 'Rodada ' + (jogo.rodadaAtual + 1) + ' de 3';
+        distribuirCartas();
+    }
+    
+    atualizarPlacar();
+}
+
+function pedirAumento(tipo) {
+    if (!jogo.jogoAtivo) return;
+    
+    let nomes = { truco: 'TRUCO', seis: 'SEIS', nove: 'NOVE', doze: 'DOZE' };
+    let pontos = { truco: 3, seis: 6, nove: 9, doze: 12 };
+    
+    jogo.pedindoAumento = true;
+    jogo.valorProximoAumento = pontos[tipo];
+    
+    document.getElementById('mensagem-mesa').textContent = '⚔️ ' + nomes[tipo] + '!!! Quer aceitar?';
+}
+
+function aceitar() {
+    if (!jogo.pedindoAumento) return;
+    jogo.valorPartida = jogo.valorProximoAumento;
+    jogo.pedindoAumento = false;
+    document.getElementById('mensagem-mesa').textContent = '✅ Aceito! Partida valendo ' + jogo.valorPartida + ' ponto(s)!';
+}
+
+function correr() {
+    if (!jogo.jogoAtivo) return;
+    jogo.pontosEles += jogo.valorPartida;
+    mensagem('msg-truco', '🏃 Você correu! Oponente ganhou ' + jogo.valorPartida + ' ponto(s)', 'aviso');
+    jogo.jogoAtivo = false;
+    jogo.pedindoAumento = false;
+    atualizarPlacar();
+}
+
+function enviarEmoji(emoji) {
+    let el = document.getElementById('emoji-exibido');
+    el.textContent = emoji;
+    setTimeout(function() { el.textContent = ''; }, 3000);
+}
+
+</script>
+
+</body>
+</html>
+
        

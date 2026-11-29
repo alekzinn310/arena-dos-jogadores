@@ -12,7 +12,6 @@
             min-height: 100vh;
         }
 
-        /* === CABEÇALHO === */
         .cabecalho {
             display: flex;
             justify-content: space-between;
@@ -42,7 +41,6 @@
             letter-spacing: 1px;
         }
 
-        /* === PERFIL — MAIS PRA DIREITA === */
         .perfil-canto {
             font-size: 26px;
             cursor: pointer;
@@ -57,11 +55,9 @@
             transform: scale(1.1);
         }
 
-        /* === TELAS === */
         .tela { display: none; padding: 25px 20px; max-width: 520px; margin: 0 auto; }
         .tela.ativa { display: block; }
 
-        /* === TELA PRINCIPAL === */
         .tela-principal-conteudo {
             text-align: center;
             padding-top: 60px;
@@ -122,7 +118,6 @@
             transform: translateY(-2px);
         }
 
-        /* === TELA DE JOGOS — CARDS COLORIDOS === */
         .jogos-titulo {
             text-align: center;
             font-size: 26px;
@@ -259,8 +254,6 @@
         .btn-sair:hover {
             background: rgba(239,68,68,0.1);
         }
-
-        /* === MESA DO TRUCO === */
         .mesa-truco {
             position: relative;
             width: 100%;
@@ -463,7 +456,6 @@
 </head>
 <body>
 
-<!-- CABEÇALHO COM PERFIL MAIS PRA DIREITA -->
 <div class="cabecalho">
     <div class="logo-area">
         <span class="logo-emoji">⚔️</span>
@@ -471,7 +463,6 @@
         <span class="perfil-canto" onclick="mostrarTela('tela-perfil')">👤</span>
     </div>
 </div>
-
 <!-- TELA PRINCIPAL -->
 <div id="tela-principal" class="tela ativa tela-principal-conteudo">
     <h2 class="boas-vindas">Bem-vindo!</h2>
@@ -504,4 +495,272 @@
     <div id="msg-cadastro" class="mensagem"></div>
     
     <input type="email" id="cadastro-email" class="input" placeholder="Seu e-mail">
-    <input type="password" id="cadastro-senha" class="input"
+    <input type="password" id="cadastro-senha" class="input" placeholder="Crie uma senha (mínimo 6 caracteres)">
+    
+    <button class="btn btn-entrar" onclick="fazerCadastro()">Criar Conta</button>
+</div>
+
+<!-- TELA JOGOS -->
+<div id="tela-jogos" class="tela">
+    <span class="voltar" onclick="sair()">← Sair</span>
+    <h2 class="jogos-titulo">🎮 Escolha seu Jogo</h2>
+    
+    <div class="jogos-grid">
+        <div class="jogo-card truco" onclick="abrirJogo('Truco')">
+            <div class="jogo-icone">🃏</div>
+            <div class="jogo-nome">TRUCO</div>
+            <div class="jogo-desc">Jogue com seu parceiro!</div>
+        </div>
+        
+        <div class="jogo-card dominó" onclick="abrirJogo('Dominó')">
+            <div class="jogo-icone">🀄</div>
+            <div class="jogo-nome">DOMINÓ</div>
+            <div class="jogo-desc">Estratégia e diversão!</div>
+        </div>
+    </div>
+    
+    <p class="mais-jogos-texto">Mais jogos em breve... 🚀</p>
+</div>
+
+<!-- TELA PERFIL -->
+<div id="tela-perfil" class="tela">
+    <span class="voltar" onclick="mostrarTela('tela-jogos')">← Voltar aos Jogos</span>
+    <h2 class="perfil-titulo">👤 Meu Perfil</h2>
+    
+    <div class="perfil-caixa">
+        <p><strong>E-mail:</strong> <span id="perfil-email"></span></p>
+        <p><strong>Pontos:</strong> <span id="saldo-pontos">100</span></p>
+    </div>
+    
+    <p style="color: #888; font-size: 14px; margin-top: 20px; text-align: center;">
+        Histórico de partidas e ranking em breve! 🚀
+    </p>
+    
+    <button class="btn btn-sair" onclick="sair()">🚪 Sair</button>
+</div>
+<!-- TELA TRUCO -->
+<div id="tela-truco" class="tela">
+    <span class="voltar" onclick="mostrarTela('tela-jogos')">← Voltar aos Jogos</span>
+    <h2 style="color: #d4af37; text-align: center; margin-bottom: 15px; font-size: 22px;">🃏 TRUCO</h2>
+    
+    <div class="placar">
+        <div class="placar-time">
+            <div class="placar-nome">Nós</div>
+            <div class="placar-pontos" id="pontos-nos">0</div>
+        </div>
+        <div class="placar-centro">
+            <div>Rodada</div>
+            <div style="font-weight: bold; font-size: 18px;">1</div>
+        </div>
+        <div class="placar-time">
+            <div class="placar-nome">Eles</div>
+            <div class="placar-pontos" id="pontos-eles">0</div>
+        </div>
+    </div>
+    
+    <div class="mesa-truco">
+        <div class="jogador-label jogador2">👤 Jogador 2</div>
+        
+        <div class="cartas-jogador-mesa jogador2" style="top: 55px; justify-content: center; left: 50%; transform: translateX(-50%);">
+            <div class="carta-mesa-verso"></div>
+            <div class="carta-mesa-verso"></div>
+            <div class="carta-mesa-verso"></div>
+        </div>
+        
+        <div class="jogador-label jogador3">👤 Jogador 3</div>
+        <div class="jogador-label jogador-parceiro">👤 Você</div>
+        
+        <div class="mensagem-mesa" id="mensagem-mesa">Boa sorte! Comece a partida 🎯</div>
+        
+        <div class="caixa-manilhas">
+            <div class="titulo">📊 MANILHAS</div>
+            <div class="manilhas-simbolos">🔟🚩🏅👑</div>
+            <div class="legenda">10 > J > Q > K > A</div>
+        </div>
+    </div>
+    
+    <div class="suas-cartas-area">
+        <div class="suas-cartas-titulo">🃏 Suas cartas</div>
+        <div>
+            <div class="carta-jogador" onclick="jogarCarta(this)">
+                <span class="carta-numero">7</span>
+                <span class="carta-naipe carta-cor-vermelha">♥</span>
+            </div>
+            <div class="carta-jogador" onclick="jogarCarta(this)">
+                <span class="carta-numero">Q</span>
+                <span class="carta-naipe carta-cor-preta">♠</span>
+            </div>
+            <div class="carta-jogador" onclick="jogarCarta(this)">
+                <span class="carta-numero">A</span>
+                <span class="carta-naipe carta-cor-vermelha">♦</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="botoes-acao">
+        <button class="btn btn-truco" onclick="pedirTruco()">TRUCO</button>
+        <button class="btn btn-seis" onclick="pedirSeis()">SEIS</button>
+        <button class="btn btn-nove" onclick="pedirNove()">NOVE</button>
+        <button class="btn btn-doze" onclick="pedirDoze()">DOZE</button>
+        <button class="btn btn-correr" onclick="correr()">CORRER</button>
+        <button class="btn btn-aceitar" onclick="aceitar()">ACEITAR</button>
+    </div>
+    
+    <div class="area-reacoes">
+        <div class="reacoes-titulo">Reações:</div>
+        <button class="btn-reacao" onclick="mostrarReacao('😎')">😎</button>
+        <button class="btn-reacao" onclick="mostrarReacao('😤')">😤</button>
+        <button class="btn-reacao" onclick="mostrarReacao('👏')">👏</button>
+        <button class="btn-reacao" onclick="mostrarReacao('💪')">💪</button>
+        <div class="emoji-exibido" id="emoji-exibido"></div>
+    </div>
+</div>
+
+<!-- TELA DOMINÓ -->
+<div id="tela-domino" class="tela">
+    <span class="voltar" onclick="mostrarTela('tela-jogos')">← Voltar aos Jogos</span>
+    <h2 style="color: #d4af37; text-align: center; margin-bottom: 30px; font-size: 22px;">🀄 DOMINÓ</h2>
+    
+    <div style="text-align: center; padding: 40px 20px;">
+        <div style="font-size: 80px; margin-bottom: 20px;">🀄</div>
+        <h3 style="font-size: 22px; color: #fff; margin-bottom: 10px;">Em desenvolvimento...</h3>
+        <p style="color: #888; font-size: 15px;">O jogo de Dominó chegará em breve! 🚀</p>
+        <button class="btn btn-entrar" style="max-width: 250px; margin-top: 30px;" onclick="mostrarTela('tela-jogos')">Voltar aos Jogos</button>
+    </div>
+</div>
+
+<script>
+let usuarioLogado = null;
+
+function mostrarTela(idTela) {
+    document.querySelectorAll('.tela').forEach(tela => tela.classList.remove('ativa'));
+    document.getElementById(idTela).classList.add('ativa');
+}
+
+function fazerLogin() {
+    const email = document.getElementById('login-email').value;
+    const senha = document.getElementById('login-senha').value;
+    const msg = document.getElementById('msg-login');
+    
+    if (!email || !senha) {
+        msg.textContent = '⚠️ Preencha todos os campos!';
+        msg.className = 'mensagem aviso';
+        msg.style.display = 'block';
+        return;
+    }
+    
+    const usuarioSalvo = localStorage.getItem('usuario_' + email);
+    if (usuarioSalvo) {
+        const dados = JSON.parse(usuarioSalvo);
+        if (dados.senha === senha) {
+            usuarioLogado = dados;
+            localStorage.setItem('logado', email);
+            mostrarTela('tela-jogos');
+            return;
+        }
+    }
+    
+    msg.textContent = '❌ E-mail ou senha incorretos!';
+    msg.className = 'mensagem erro';
+    msg.style.display = 'block';
+}
+
+function fazerCadastro() {
+    const email = document.getElementById('cadastro-email').value;
+    const senha = document.getElementById('cadastro-senha').value;
+    const msg = document.getElementById('msg-cadastro');
+    
+    if (!email || !senha) {
+        msg.textContent = '⚠️ Preencha todos os campos!';
+        msg.className = 'mensagem aviso';
+        msg.style.display = 'block';
+        return;
+    }
+    
+    if (senha.length < 6) {
+        msg.textContent = '⚠️ Use pelo menos 6 caracteres na senha!';
+        msg.className = 'mensagem aviso';
+        msg.style.display = 'block';
+        return;
+    }
+    
+    localStorage.setItem('usuario_' + email, JSON.stringify({ email, senha, pontos: 100 }));
+    msg.textContent = '✅ Conta criada! Faça login agora.';
+    msg.className = 'mensagem sucesso';
+    msg.style.display = 'block';
+    
+    setTimeout(() => mostrarTela('tela-login'), 1500);
+}
+
+function sair() {
+    usuarioLogado = null;
+    localStorage.removeItem('logado');
+    mostrarTela('tela-principal');
+}
+
+function abrirJogo(nome) {
+    if (!usuarioLogado) {
+        alert('⚠️ Faça login primeiro!');
+        mostrarTela('tela-login');
+        return;
+    }
+    
+    if (nome === 'Truco') {
+        mostrarTela('tela-truco');
+    } else if (nome === 'Dominó') {
+        mostrarTela('tela-domino');
+    }
+}
+
+function jogarCarta(el) {
+    el.style.transform = 'scale(1.15)';
+    el.style.boxShadow = '0 0 15px #d4af37';
+    setTimeout(() => {
+        el.style.transform = '';
+        el.style.boxShadow = '';
+    }, 500);
+}
+
+function pedirTruco() {
+    document.getElementById('mensagem-mesa').textContent = '🤔 Você pediu TRUCO! Esperando resposta...';
+}
+function pedirSeis() {
+    document.getElementById('mensagem-mesa').textContent = '😱 Você pediu SEIS!';
+}
+function pedirNove() {
+    document.getElementById('mensagem-mesa').textContent = '🔥 Você pediu NOVE!';
+}
+function pedirDoze() {
+    document.getElementById('mensagem-mesa').textContent = '💥 Você pediu DOZE!';
+}
+function correr() {
+    document.getElementById('mensagem-mesa').textContent = '🏃 Você correu!';
+}
+function aceitar() {
+    document.getElementById('mensagem-mesa').textContent = '✅ Aceito! Vamos jogar!';
+}
+
+function mostrarReacao(emoji) {
+    const el = document.getElementById('emoji-exibido');
+    el.textContent = emoji;
+    el.style.transform = 'scale(1.5)';
+    setTimeout(() => {
+        el.style.transform = '';
+        el.textContent = '';
+    }, 2000);
+}
+
+window.onload = function() {
+    const logado = localStorage.getItem('logado');
+    if (logado) {
+        const dados = JSON.parse(localStorage.getItem('usuario_' + logado));
+        if (dados) {
+            usuarioLogado = dados;
+            mostrarTela('tela-jogos');
+        }
+    }
+};
+</script>
+
+</body>
+</html>

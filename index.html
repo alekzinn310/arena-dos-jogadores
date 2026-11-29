@@ -17,15 +17,10 @@
         .logo-icon { font-size: 24px; }
         .titulo-principal { font-size: 20px; font-weight: bold; color: #d4af37; }
         .subtitulo { font-size: 12px; color: #aaa; }
-        .perfil-icon { width: 36px; height: 36px; border-radius: 50%; border: 2px solid #d4af37; display: flex; align-items: center; justify-content: center; font-size: 18px; }
 
-        .voltar { display: inline-block; margin: 15px; cursor: pointer; color: #ffd700; font-size: 16px; }
-
-        /* TRUCO */
         .truco-container { max-width: 480px; margin: 0 auto; padding: 10px; }
         h2 { text-align: center; color: #ffd700; margin: 10px 0; font-size: 22px; }
 
-        /* PLACAR */
         .placar-principal {
             display: flex; justify-content: space-between; align-items: center;
             padding: 15px; background: rgba(0,0,0,0.4); border-radius: 15px; margin-bottom: 15px;
@@ -36,7 +31,6 @@
         .time-rodadas { font-size: 14px; color: #32cd32; margin-top: 5px; }
         .versus { font-size: 16px; color: #666; padding: 0 10px; }
 
-        /* MESA */
         .mesa {
             background: #1e5a30; border: 8px solid #8b4513; border-radius: 50%;
             width: 100%; height: 240px; margin: 10px auto; position: relative;
@@ -45,7 +39,6 @@
         .carta-vira { position: absolute; top: 10px; text-align: center; color: #ffd700; font-size: 12px; }
         .carta-vira .carta { background: #ffd700; width: 55px; height: 80px; }
 
-        /* POSIÇÕES NA MESA */
         .carta-jogada-op { position: absolute; top: 30%; left: 50%; transform: translate(-50%, -50%); border-color: #da70d6; }
         .carta-jogada-eu { position: absolute; top: 60%; left: 50%; transform: translate(-50%, -50%); }
 
@@ -58,14 +51,12 @@
         .carta-minha:hover { transform: translateY(-5px); }
         .carta-oponente { width: 52px; height: 78px; background: #2a1a47; border: 2px solid #6b44a8; border-radius: 8px; margin: 3px; }
 
-        /* ÁREAS DOS JOGADORES */
         .jogador-topo { text-align: center; margin-bottom: 5px; }
         .jogador-topo span { font-size: 12px; color: #aaa; }
         .cartas-oponente { display: flex; justify-content: center; margin-bottom: 10px; }
 
         .minhas-cartas { display: flex; justify-content: center; gap: 6px; margin: 15px 0; }
 
-        /* STATUS */
         .info-rodada {
             text-align: center; padding: 8px; background: rgba(0,0,0,0.4); border-radius: 8px;
             margin: 8px 0; font-size: 14px; color: #ccc;
@@ -74,15 +65,12 @@
             text-align: center; padding: 12px; background: rgba(0,0,0,0.5);
             border-radius: 10px; margin: 10px 0; min-height: 50px; font-size: 15px;
         }
-        .vencedor { color: #32cd32; font-weight: bold; }
 
-        /* BOTÕES */
         .botoes { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
         .btn { padding: 10px 18px; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; }
         .btn:active { transform: scale(0.95); }
         .btn-truco { background: #ffd700; color: #000; }
         .btn-nova { background: #4169e1; color: #fff; width: 100%; margin-top: 10px; }
-        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
         .escondido { display: none !important; }
     </style>
@@ -96,10 +84,7 @@
                 <p class="subtitulo">Onde os campeões se encontram</p>
             </div>
         </div>
-        <div class="perfil-icon">👤</div>
     </header>
-
-    <span class="voltar" onclick="location.href='#'">← Voltar</span>
 
     <div class="truco-container">
         <h2>🃏 TRUCO PAULISTA 🃏</h2>
@@ -141,7 +126,7 @@
         <div class="minhas-cartas" id="minhas-cartas"></div>
 
         <!-- INFO E MENSAGENS -->
-        <div class="info-rodada" id="info-rodada">📌 Rodada 1 da mão • Valor da mão: 1 ponto</div>
+        <div class="info-rodada" id="info-rodada">📌 Rodada 1 da mão • Melhor de 3</div>
         <div class="mensagem" id="mensagem">👆 Clique numa carta para jogar!</div>
 
         <!-- BOTÕES -->
@@ -152,10 +137,9 @@
     </div>
 <script>
 // === REGRAS DO TRUCO PAULISTA ===
-// Ordem das cartas: 4 < 5 < 6 < 7 < Q < J < K < A < 2 < 3
-// Manilhas = 4 cartas que vêm depois da vira → valem tudo!
+// Ordem: 4 < 5 < 6 < 7 < Q < J < K < A < 2 < 3
 // Melhor de 3 rodadas = 1 ponto
-// Quem faz 12 pontos primeiro VENCE!
+// 12 pontos = vitória total
 
 const ordemCartas = {
     '4': 1, '5': 2, '6': 3, '7': 4,
@@ -164,26 +148,22 @@ const ordemCartas = {
 const naipes = ['♦', '♥', '♠', '♣'];
 const forcaManilha = { '♦': 12, '♥': 13, '♠': 14, '♣': 15 };
 
-// ESTADO DO JOGO
 let baralho = [];
 let minhasCartas = [];
 let pcCartas = [];
 let cartaVira = null;
 let manilhas = [];
 
-let meusPontos = 0;       // Pontos totais do jogo
+let meusPontos = 0;
 let pcPontos = 0;
-let minhasRodadas = 0;    // Vitórias nas rodadas da mão atual
+let minhasRodadas = 0;
 let pcRodadas = 0;
-let numeroRodada = 1;     // 1ª, 2ª ou 3ª rodada da mão
+let numeroRodada = 1;
 
 let minhaCartaJogada = null;
 let pcCartaJogada = null;
 let rodadaEmAndamento = false;
 
-// ==========================================
-// FUNÇÕES BÁSICAS DO BARALHO
-// ==========================================
 function criarBaralho() {
     baralho = [];
     for (let c in ordemCartas) {
@@ -203,12 +183,11 @@ function embaralhar() {
 function definirManilhas(vira) {
     const valores = Object.keys(ordemCartas);
     let idx = valores.indexOf(vira.valor);
-    let proximoValor = valores[(idx + 1) % valores.length];
-    manilhas = naipes.map(n => ({ valor: proximoValor, naipe: n }));
+    let proximo = valores[(idx + 1) % valores.length];
+    manilhas = naipes.map(n => ({ valor: proximo, naipe: n }));
 }
 
 function valorDaCarta(carta) {
-    // Verifica se é manilha
     for (let m of manilhas) {
         if (m.valor === carta.valor && m.naipe === carta.naipe) {
             return forcaManilha[carta.naipe];
@@ -220,16 +199,12 @@ function valorDaCarta(carta) {
 function compararCartas(c1, c2) {
     let v1 = valorDaCarta(c1);
     let v2 = valorDaCarta(c2);
-    if (v1 > v2) return 1;      // Carta 1 ganha
-    if (v2 > v1) return -1;     // Carta 2 ganha
-    return 0;                   // Empate
+    if (v1 > v2) return 1;
+    if (v2 > v1) return -1;
+    return 0;
 }
 
-// ==========================================
-// INICIAR UMA NOVA MÃO (3 rodadas)
-// ==========================================
 function novaMao() {
-    // Verifica se alguém já ganhou o jogo
     if (meusPontos >= 12 || pcPontos >= 12) {
         meusPontos = 0;
         pcPontos = 0;
@@ -244,16 +219,11 @@ function novaMao() {
 
     criarBaralho();
     embaralhar();
-
-    // Distribui 3 cartas para cada um
     minhasCartas = baralho.splice(0, 3);
     pcCartas = baralho.splice(0, 3);
-
-    // Sobe a vira
     cartaVira = baralho.shift();
     definirManilhas(cartaVira);
 
-    // Atualiza tela
     document.getElementById('carta-vira').innerHTML = cartaVira.valor + '<br>' + cartaVira.naipe;
     esconderCartasJogadas();
     exibirMinhasCartas();
@@ -262,9 +232,6 @@ function novaMao() {
     document.getElementById('mensagem').innerHTML = '👆 Clique numa carta para jogar!';
 }
 
-// ==========================================
-// EXIBIR CARTAS NA TELA
-// ==========================================
 function exibirMinhasCartas() {
     const container = document.getElementById('minhas-cartas');
     container.innerHTML = '';
@@ -300,39 +267,26 @@ function atualizarInfoRodada() {
         `📌 Rodada ${numeroRodada} da mão • Melhor de 3`;
 }
 
-// ==========================================
-// JOGAR CARTA
-// ==========================================
 function jogarMinhaCarta(indice) {
     if (!rodadaEmAndamento || minhaCartaJogada) return;
 
-    // Pega a carta
     minhaCartaJogada = minhasCartas.splice(indice, 1)[0];
     exibirMinhasCartas();
     mostrarCartaJogada('carta-eu-jogada', minhaCartaJogada);
     document.getElementById('mensagem').innerHTML = '🤔 O computador está jogando...';
 
-    // Computador joga depois de 1 segundo
     setTimeout(jogadaComputador, 1000);
 }
 
 function jogadaComputador() {
     if (!rodadaEmAndamento) return;
-
-    // Computador joga a primeira carta que tem
     pcCartaJogada = pcCartas.shift();
     mostrarCartaJogada('carta-op-jogada', pcCartaJogada);
-
-    // Verifica quem ganhou a RODADA
     verificarVencedorRodada();
 }
 
-// ==========================================
-// VERIFICAR VENCEDOR DA RODADA
-// ==========================================
 function verificarVencedorRodada() {
     rodadaEmAndamento = false;
-
     let resultado = compararCartas(minhaCartaJogada, pcCartaJogada);
     let msg = '';
 
@@ -343,22 +297,15 @@ function verificarVencedorRodada() {
         pcRodadas++;
         msg = '❌ Computador ganhou esta rodada!';
     } else {
-        // Empate → ninguém pontua, mas a rodada conta
         msg = '🤝 Empate nesta rodada!';
     }
 
     atualizarPlacar();
     document.getElementById('mensagem').innerHTML = `<strong>${msg}</strong>`;
-
-    // Verifica se alguém já fez 2 rodadas → GANHA A MÃO (1 ponto)
     setTimeout(verificarFimDaMao, 1500);
 }
 
-// ==========================================
-// VERIFICAR FIM DA MÃO (3 rodadas = 1 ponto)
-// ==========================================
 function verificarFimDaMao() {
-    // Condição de vitória da mão: 2 rodadas ganhas
     if (minhasRodadas >= 2) {
         meusPontos += 1;
         document.getElementById('mensagem').innerHTML = '🎉🎉 VOCÊ GANHOU A MÃO! (+1 ponto) 🎉🎉';
@@ -368,13 +315,11 @@ function verificarFimDaMao() {
     }
     if (pcRodadas >= 2) {
         pcPontos += 1;
-        document.getElementById('mensagem').innerHTML = '😢 Computador ganhou a mão! (+1 ponto para ele)';
+        document.getElementById('mensagem').innerHTML = '😢 Computador ganhou a mão! (+1 ponto)';
         atualizarPlacar();
         setTimeout(verificarFimDoJogo, 2000);
         return;
     }
-
-    // Se ainda não acabou → próxima rodada
     proximaRodada();
 }
 
@@ -389,8 +334,35 @@ function proximaRodada() {
     document.getElementById('mensagem').innerHTML = `👆 Rodada ${numeroRodada}! Clique numa carta para jogar!`;
 }
 
-// ==========================================
-// VERIFICAR FIM DO JOGO (12 PONTOS)
-// ==========================================
 function verificarFimDoJogo() {
-    if (meus
+    if (meusPontos >= 12) {
+        document.getElementById('mensagem').innerHTML = '🏆🏆 PARABÉNS! VOCÊ VENCEU O JOGO! 🏆🏆';
+        return;
+    }
+    if (pcPontos >= 12) {
+        document.getElementById('mensagem').innerHTML = '😔😢 O computador venceu o jogo. Tente de novo!';
+        return;
+    }
+    document.getElementById('mensagem').innerHTML = '🔄 Clique em "Nova Mão" para continuar jogando!';
+}
+
+function pedirTruco() {
+    if (!rodadaEmAndamento) return;
+    if (Math.random() > 0.35) {
+        document.getElementById('mensagem').innerHTML = '🤖 Computador aceitou o Truco!';
+    } else {
+        document.getElementById('mensagem').innerHTML = '🤖 Computador correu! Você ganha a mão!';
+        meusPontos += 1;
+        atualizarPlacar();
+        rodadaEmAndamento = false;
+        verificarFimDoJogo();
+    }
+}
+
+window.onload = function() {
+    novaMao();
+};
+</script>
+
+</body>
+</html>

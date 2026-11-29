@@ -527,6 +527,59 @@
                 for (let c of cartasNomes) {
                     let idCarta = c + n.nome;
                     let forca = manilhas[idCarta] || valorCartas[c];
+           // ========== JOGO DE TRUCO BRASILEIRO - REGRAS COMPLETAS ==========
+        const cartasNomes = ['4', '5', '6', '7', 'Q', 'J', 'K', 'A', '2', '3'];
+        const naipes = [
+            {nome: '♦️', nomeCompleto: 'Ouros', valorNaipe: 1},
+            {nome: '♠️', nomeCompleto: 'Espadas', valorNaipe: 2},
+            {nome: '♥️', nomeCompleto: 'Copas', valorNaipe: 3},
+            {nome: '♣️', nomeCompleto: 'Paus', valorNaipe: 4}
+        ];
+        
+        const valorCartas = {'4':1, '5':2, '6':3, '7':4, 'Q':5, 'J':6, 'K':7, 'A':8, '2':9, '3':10};
+        
+        const manilhas = {
+            '4♣️': 14,
+            '7♥️': 13,
+            'A♠️': 12,
+            '7♦️': 11
+        };
+
+        let jogo = {
+            pontosNos: 0,
+            pontosEles: 0,
+            rodadaAtual: 0,
+            vitoriasRodadaNos: 0,
+            vitoriasRodadaEles: 0,
+            cartasJogador: [],
+            cartaJogadaEscolhida: null,
+            valorPartida: 1,
+            pedindoAumento: false,
+            valorProximoAumento: 3,
+            jogoAtivo: false
+        };
+
+        function abrirJogo(nomeJogo) {
+            document.getElementById('jogo-nome').textContent = nomeJogo;
+            document.getElementById('tela-jogo').style.display = 'none';
+            document.getElementById('area-domino').style.display = 'none';
+            
+            if (nomeJogo === 'Truco') {
+                document.getElementById('tela-jogo').style.display = 'block';
+                document.getElementById('area-truco').style.display = 'block';
+                novaPartida();
+            } else if (nomeJogo === 'Dominó') {
+                document.getElementById('area-domino').style.display = 'block';
+            }
+            mostrarTela('tela-jogo');
+        }
+
+        function criarBaralho() {
+            let baralho = [];
+            for (let n of naipes) {
+                for (let c of cartasNomes) {
+                    let idCarta = c + n.nome;
+                    let forca = manilhas[idCarta] || valorCartas[c];
                     baralho.push({
                         id: idCarta,
                         numero: c,
@@ -548,7 +601,136 @@
         }
 
         function atualizarPlacar() {
-            document.getElementById('plac
+            document.getElementById('placar-voces').textContent = jogo.pontosNos;
+            document.getElementById('placar-eles').textContent = jogo.pontosEles;
+            document.getElementById('num-rodada').textContent = jogo.rodadaAtual + 1;
+        }
+
+        function novaPartida() {
+            jogo.rodadaAtual = 0;
+            jogo.vitoriasRodadaNos = 0;
+            jogo.vitoriasRodadaEles = 0;
+            jogo.valorPartida = 1;
+            jogo.pedindoAumento = false;
+            jogo.jogoAtivo = true;
+            jogo.cartaJogadaEscolhida = null;
+            
+            document.getElementById('sua-carta-mesa').textContent = '';
+            document.getElementById('carta-oponente-mesa').textContent = '';
+            document.getElementById('mensagem-mesa').textContent = 'Sua vez! Escolha uma carta.';
+            
+            distribuirCartas();
+            atualizarPlacar();
+        }
+
+        function distribuirCartas() {
+            let baralho = criarBaralho();
+            jogo.cartasJogador = baralho.slice(0, 3);
+            
+            let container = document.getElementById('suas-cartas');
+            container.innerHTML = '';
+            
+            jogo.cartasJogador.forEach((carta, indice) => {
+                let el = document.createElement('div');
+                el.className = 'carta-jogador';
+                el.textContent = carta.id;
+                el.onclick = () => jogarCarta(indice);
+                container.appendChild(el);
+            });
+        }
+
+        function jogarCarta(indice) {
+            if (!jogo.jogoAtivo) {
+                document.getElementById('mensagem-mesa').textContent = 'Clique em "Nova Partida" primeiro!';
+                return;
+            }
+            if (jogo.cartaJogadaEscolhida !== null) return;
+
+            let minhaCarta = jogo.cartasJogador[indice];
+            
+            // Oponente joga uma carta aleatória
+            let cartaCompValor = Math.floor(Math.random() * 10) + 1;
+            let cartaCompNaipe = naipes[Math.floor(Math.random() * 4)];
+            let cartaCompId = cartasNomes[cartaCompValor - 1] + cartaCompNaipe.nome;
+            let cartaCompForca = manilhas[cartaCompId] || valorCartas[cartasNomes[cartaCompValor - 1]];
+            
+            document.getElementById('sua-carta-mesa').textContent = minhaCarta.id;
+            document.getElementById('carta-oponente-mesa').textContent = cartaCompId;
+            
+            let resultado = '';
+            if (minhaCarta.valor > cartaCompForca) {
+                jogo.vitoriasRodadaNos++;
+                resultado = `✅ Você ganhou a rodada! ${minhaCarta.id} venceu ${cartaCompId}`;
+            } else if (minhaCarta.valor < cartaCompForca) {
+                jogo.vitoriasRodadaEles++;
+                resultado = `❌ Você perdeu a rodada! ${cartaCompId} venceu ${minhaCarta.id}`;
+            } else {
+                resultado = `🤝 Empate! ${minhaCarta.id} = ${cartaCompId}`;
+            }
+            
+            document.getElementById('mensagem-mesa').textContent = resultado;
+            jogo.cartaJogadaEscolhida = indice;
+            
+            // Verifica fim da partida
+            setTimeout(() => verificarFimRodada(), 1500);
+        }
+
+        function verificarFimRodada() {
+            jogo.rodadaAtual++;
+            jogo.cartaJogadaEscolhida = null;
+            
+            if (jogo.vitoriasRodadaNos >= 2) {
+                jogo.pontosNos += jogo.valorPartida;
+                mensagem('msg-truco', `🎉 Você ganhou a partida! +${jogo.valorPartida} ponto(s)`, 'sucesso');
+                jogo.jogoAtivo = false;
+            } else if (jogo.vitoriasRodadaEles >= 2) {
+                jogo.pontosEles += jogo.valorPartida;
+                mensagem('msg-truco', `😞 Você perdeu! Oponente ganhou ${jogo.valorPartida} ponto(s)`, 'erro');
+                jogo.jogoAtivo = false;
+            } else if (jogo.rodadaAtual >= 3) {
+                jogo.jogoAtivo = false;
+                mensagem('msg-truco', 'Partida encerrada! Clique em Nova Partida', 'info');
+            } else {
+                document.getElementById('mensagem-mesa').textContent = `Rodada ${jogo.rodadaAtual + 1} de 3`;
+                distribuirCartas();
+            }
+            
+            atualizarPlacar();
+        }
+
+        function pedirAumento(tipo) {
+            if (!jogo.jogoAtivo) return;
+            
+            let nomes = { truco: 'TRUCO', seis: 'SEIS', nove: 'NOVE', doze: 'DOZE' };
+            let pontos = { truco: 3, seis: 6, nove: 9, doze: 12 };
+            
+            jogo.pedindoAumento = true;
+            jogo.valorProximoAumento = pontos[tipo];
+            
+            document.getElementById('mensagem-mesa').textContent = `⚔️ ${nomes[tipo]}!!! Quer aceitar?`;
+        }
+
+        function aceitar() {
+            if (!jogo.pedindoAumento) return;
+            jogo.valorPartida = jogo.valorProximoAumento;
+            jogo.pedindoAumento = false;
+            document.getElementById('mensagem-mesa').textContent = `✅ Aceito! Partida valendo ${jogo.valorPartida} ponto(s)!`;
+        }
+
+        function correr() {
+            if (!jogo.jogoAtivo) return;
+            jogo.pontosEles += jogo.valorPartida;
+            mensagem('msg-truco', `🏃 Você correu! Oponente ganhou ${jogo.valorPartida} ponto(s)`, 'aviso');
+            jogo.jogoAtivo = false;
+            jogo.pedindoAumento = false;
+            atualizarPlacar();
+        }
+
+        function enviarEmoji(emoji) {
+            let el = document.getElementById('emoji-exibido');
+            el.textContent = emoji;
+            setTimeout(() => el.textContent = '', 3000);
+        }
 
     
 </script>

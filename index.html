@@ -5,10 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arena dos Jogadores</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
-        body { 
-            background: linear-gradient(180deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%); 
-            color: #fff; 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #fff;
             min-height: 100vh;
         }
 
@@ -18,7 +24,7 @@
             align-items: center;
             padding: 15px 20px;
             background: linear-gradient(90deg, rgba(26,26,26,0.95), rgba(30,30,50,0.95));
-            border-bottom: 3px solid #d4af37;
+            border-bottom: 2px solid #d4af37;
             position: sticky;
             top: 0;
             z-index: 100;
@@ -27,750 +33,300 @@
         .logo-area {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
 
-        .logo-emoji { font-size: 28px; }
+        .logo-icon {
+            font-size: 28px;
+        }
 
         .titulo-principal {
-            font-size: 20px;
-            background: linear-gradient(90deg, #d4af37, #f5d76e);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            font-size: 24px;
             font-weight: bold;
-            letter-spacing: 1px;
+            color: #d4af37;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
         }
 
-        .perfil-canto {
-            font-size: 26px;
-            cursor: pointer;
-            padding: 6px 12px;
-            border-radius: 50%;
-            transition: all 0.3s;
-            margin-left: 30px;
-        }
-
-        .perfil-canto:hover {
-            background: rgba(212,175,55,0.2);
-            transform: scale(1.1);
-        }
-
-        .tela { display: none; padding: 25px 20px; max-width: 520px; margin: 0 auto; }
-        .tela.ativa { display: block; }
-
-        .tela-principal-conteudo {
+        .subtitulo {
+            font-size: 14px;
+            color: #ccc;
             text-align: center;
-            padding-top: 60px;
+            margin-top: 5px;
         }
 
-        .boas-vindas {
-            font-size: 26px;
-            color: #d4af37;
-            margin-bottom: 10px;
-        }
-
-        .slogan {
-            font-size: 15px;
-            color: #888;
-            margin-bottom: 50px;
-        }
-
-        .botoes-inicio {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            max-width: 340px;
-            margin: 0 auto;
-        }
-
-        .btn {
-            padding: 16px 25px;
-            border-radius: 12px;
-            border: none;
-            font-size: 17px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.25s;
-            width: 100%;
-        }
-
-        .btn:active { transform: scale(0.97); }
-
-        .btn-entrar {
-            background: linear-gradient(135deg, #d4af37, #b8962c);
-            color: #000;
-            box-shadow: 0 4px 15px rgba(212,175,55,0.3);
-        }
-
-        .btn-entrar:hover {
-            box-shadow: 0 6px 20px rgba(212,175,55,0.4);
-            transform: translateY(-2px);
-        }
-
-        .btn-cadastro {
-            background: linear-gradient(135deg, #2a2a4a, #1f1f3a);
-            color: #d4af37;
+        .perfil-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
             border: 2px solid #d4af37;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
         }
 
-        .btn-cadastro:hover {
-            background: rgba(212,175,55,0.1);
-            transform: translateY(-2px);
+        .tela {
+            padding: 20px;
+            display: none;
+        }
+
+        .tela.ativa {
+            display: block;
+        }
+
+        .voltar {
+            display: inline-block;
+            margin-bottom: 20px;
+            cursor: pointer;
+            color: #ffd700;
+            font-size: 16px;
         }
 
         .jogos-titulo {
             text-align: center;
-            font-size: 26px;
+            font-size: 28px;
+            margin: 20px 0 30px;
             color: #d4af37;
-            margin: 20px 0 40px;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
         }
 
         .jogos-grid {
             display: flex;
             flex-direction: column;
             gap: 25px;
-            max-width: 360px;
+            padding: 0 10px;
+            max-width: 500px;
             margin: 0 auto;
         }
 
         .jogo-card {
-            border-radius: 16px;
-            padding: 30px 25px;
-            text-align: center;
+            border-radius: 20px;
+            overflow: hidden;
             cursor: pointer;
-            border: 3px solid transparent;
-            transition: all 0.3s;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            align-items: center;
         }
 
-        .jogo-card.truco {
-            background: linear-gradient(145deg, #b91c1c, #7f1d1d);
-            border-color: #fca5a5;
+        .jogo-card:active {
+            transform: scale(0.98);
         }
 
-        .jogo-card.dominó {
-            background: linear-gradient(145deg, #4c1d95, #2e1065);
-            border-color: #a78bfa;
+        .truco-card {
+            background: linear-gradient(90deg, rgba(34,139,34,0.85), rgba(0,100,0,0.7));
+            border: 3px solid #ffd700;
+            box-shadow: 0 0 25px rgba(50, 205, 50, 0.35), inset 0 0 30px rgba(255, 215, 0, 0.1);
         }
 
-        .jogo-card:hover {
-            transform: translateY(-5px) scale(1.02);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        .domino-card {
+            background: linear-gradient(90deg, rgba(75,0,130,0.85), rgba(30,0,80,0.7));
+            border: 3px solid #da70d6;
+            box-shadow: 0 0 25px rgba(138, 43, 226, 0.35), inset 0 0 30px rgba(218, 112, 214, 0.1);
         }
 
-        .jogo-icone {
-            font-size: 70px;
-            margin-bottom: 15px;
+        .jogo-imagem {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            padding: 10px;
+            border-radius: 15px;
+        }
+
+        .jogo-info {
+            padding: 15px 20px;
+            flex: 1;
         }
 
         .jogo-nome {
-            font-size: 24px;
+            font-size: 34px;
             font-weight: bold;
-            color: #fff;
             margin-bottom: 8px;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .truco-card .jogo-nome { 
+            color: #ffd700;
+            border-bottom: 2px solid #ffd700;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .domino-card .jogo-nome { 
+            color: #e6ccff;
+            border-bottom: 2px solid #da70d6;
+            display: inline-block;
+            padding-bottom: 5px;
         }
 
         .jogo-desc {
-            font-size: 14px;
-            color: rgba(255,255,255,0.8);
-        }
-
-        .mais-jogos-texto {
-            text-align: center;
-            color: #555;
-            font-size: 14px;
+            font-size: 15px;
+            opacity: 0.85;
+            line-height: 1.4;
             margin-top: 10px;
-            font-style: italic;
         }
 
-        .input {
-            width: 100%;
-            padding: 16px;
-            margin: 10px 0;
-            background: rgba(255,255,255,0.05);
-            border: 2px solid #333;
-            border-radius: 10px;
-            color: #fff;
+        .mais-jogos {
+            text-align: center;
+            margin-top: 40px;
             font-size: 16px;
-            transition: border 0.3s;
-        }
-
-        .input:focus {
-            outline: none;
-            border-color: #d4af37;
-        }
-
-        .voltar {
-            color: #888;
-            font-size: 15px;
-            display: inline-block;
-            margin-bottom: 25px;
-            cursor: pointer;
-            transition: color 0.2s;
-        }
-
-        .voltar:hover { color: #d4af37; }
-
-        .mensagem {
-            padding: 14px;
-            border-radius: 8px;
-            margin: 15px 0;
-            text-align: center;
-            display: none;
-            font-weight: 500;
-        }
-
-        .mensagem.sucesso { background: #163d26; color: #4ade80; border: 1px solid #16a34a; }
-        .mensagem.erro { background: #3d1f1f; color: #fca5a5; border: 1px solid #dc2626; }
-        .mensagem.aviso { background: #3d351f; color: #fcd34d; border: 1px solid #d97706; }
-
-        .perfil-titulo {
-            text-align: center;
             color: #d4af37;
-            font-size: 24px;
-            margin-bottom: 25px;
         }
 
-        .perfil-caixa {
-            background: linear-gradient(145deg, #1e293b, #0f172a);
-            padding: 25px;
-            border-radius: 12px;
-            border: 1px solid #333;
+        .tela-jogo {
+            text-align: center;
+            padding-top: 30px;
         }
 
-        .perfil-caixa p {
-            margin: 12px 0;
-            font-size: 17px;
+        .tela-jogo h2 {
+            color: #ffd700;
+            font-size: 32px;
+            margin-bottom: 20px;
         }
 
-        .btn-sair {
-            background: transparent;
-            color: #ef4444;
-            border: 2px solid #ef4444;
-            margin-top: 25px;
-        }
-
-        .btn-sair:hover {
-            background: rgba(239,68,68,0.1);
-        }
         .mesa-truco {
-            position: relative;
-            width: 100%;
-            max-width: 480px;
-            height: 400px;
-            margin: 0 auto;
-            background: radial-gradient(circle at center, #1e7a48, #145e34 60%, #0f4526 100%);
+            background: radial-gradient(circle, #1e5a30, #0f3a20);
+            border: 8px solid #8b4513;
             border-radius: 50%;
-            border: 10px solid #8B4513;
-            box-shadow: inset 0 0 50px rgba(0,0,0,0.4);
-        }
-
-        .jogador-label {
-            position: absolute;
-            background: rgba(0,0,0,0.6);
-            color: #fff;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: 500;
-            white-space: nowrap;
-        }
-
-        .cartas-jogador-mesa {
+            width: 90%;
+            max-width: 400px;
+            height: 250px;
+            margin: 30px auto;
             display: flex;
-            gap: 6px;
-        }
-
-        .carta-mesa-verso {
-            width: 55px;
-            height: 78px;
-            border-radius: 6px;
-            border: 3px solid;
-        }
-
-        .carta-vermelha {
-            background: linear-gradient(135deg, #b91c1c, #dc2626);
-            border-color: #fca5a5;
-        }
-
-        .carta-azul {
-            background: linear-gradient(135deg, #2a2e42, #3f4563);
-            border-color: #6b7280;
-        }
-
-        .jogador2 { top: 20px; left: 50%; transform: translateX(-50%); text-align: center; }
-        .jogador2 .carta-mesa-verso { border-color: #ef4444; }
-
-        .jogador3 { left: 12px; top: 50%; transform: translateY(-50%); text-align: center; }
-        .jogador-parceiro { right: 12px; top: 50%; transform: translateY(-50%); text-align: center; }
-
-        .mensagem-mesa {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: rgba(0,0,0,0.8);
-            color: #fff;
-            padding: 14px 24px;
-            border-radius: 10px;
-            font-size: 17px;
-            text-align: center;
-            max-width: 80%;
-        }
-
-        .carta-jogada-na-mesa {
-            position: absolute;
-            font-size: 46px;
-        }
-        .carta-vo-na-mesa { bottom: 80px; left: 50%; transform: translateX(-50%); }
-        .carta-op-na-mesa { top: 90px; left: 50%; transform: translateX(-50%); }
-
-        .caixa-manilhas {
-            position: absolute;
-            right: 10px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(0,0,0,0.85);
-            border: 2px solid #d4af37;
-            border-radius: 10px;
-            padding: 14px 12px;
-            font-size: 13px;
-            z-index: 10;
-        }
-        .caixa-manilhas .titulo {
-            color: #d4af37;
-            font-weight: bold;
-            text-align: center;
-            margin-bottom: 8px;
-            font-size: 15px;
-        }
-        .caixa-manilhas .manilhas-simbolos {
-            font-size: 22px;
-            text-align: center;
-            margin: 8px 0;
-            letter-spacing: 4px;
-        }
-        .caixa-manilhas .legenda {
-            font-size: 11px;
-            color: #888;
-            text-align: center;
-        }
-
-        .suas-cartas-area {
-            text-align: center;
-            margin-top: 20px;
-        }
-        .suas-cartas-titulo {
-            color: #fcd34d;
-            font-size: 16px;
-            margin-bottom: 12px;
-        }
-        .carta-jogador {
-            display: inline-flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            width: 80px;
-            height: 110px;
-            background: #fff;
-            border-radius: 8px;
-            border: 2px solid #ddd;
-            color: #000;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.5), 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .carta-vira {
+            font-size: 60px;
+        }
+
+        .botoes-jogo {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
             font-weight: bold;
             cursor: pointer;
-            transition: transform 0.2s;
-            box-shadow: 2px 4px 8px rgba(0,0,0,0.3);
-            margin: 0 6px;
-        }
-        .carta-jogador:hover {
-            transform: translateY(-10px);
-        }
-        .carta-numero {
-            font-size: 20px;
-            line-height: 1;
-        }
-        .carta-naipe {
-            font-size: 32px;
-            line-height: 1;
-        }
-        .carta-cor-vermelha { color: #dc2626; }
-        .carta-cor-preta { color: #000; }
-
-        .botoes-acao {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            max-width: 480px;
-            margin: 20px auto;
-        }
-        .btn-truco { background: linear-gradient(135deg, #eab308, #ca8a04); color: #000; }
-        .btn-seis { background: linear-gradient(135deg, #f97316, #ea580c); color: #000; }
-        .btn-nove { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; }
-        .btn-doze { background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: #fff; }
-        .btn-correr { background: #374151; color: #fff; }
-        .btn-aceitar { background: #16a34a; color: #fff; }
-        .btn-nova { background: #4b5563; color: #fff; }
-
-        .area-reacoes {
-            text-align: center;
-            margin-top: 15px;
-        }
-        .reacoes-titulo {
-            color: #888;
-            font-size: 13px;
-            margin-bottom: 8px;
-        }
-        .btn-reacao {
-            background: none;
-            border: none;
-            font-size: 26px;
-            cursor: pointer;
-            margin: 0 5px;
-        }
-        .emoji-exibido {
-            font-size: 36px;
-            text-align: center;
-            margin-top: 8px;
-            min-height: 45px;
+            transition: 0.2s;
         }
 
-        .placar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 480px;
-            margin: 0 auto 15px;
-            background: #1a1a1a;
-            padding: 12px 20px;
-            border-radius: 10px;
-            border: 2px solid #d4af37;
+        .btn:active {
+            transform: scale(0.95);
         }
-        .placar-time { text-align: center; }
-        .placar-nome { font-size: 14px; color: #aaa; }
-        .placar-pontos { font-size: 28px; font-weight: bold; }
-        .placar-nos { color: #4ade80; }
-        .placar-eles { color: #f87171; }
-        .placar-centro { text-align: center; font-size: 13px; color: #888; }
+
+        .btn-truco { background: #ffd700; color: #000; }
+        .btn-seis { background: #ff6b00; color: #fff; }
+        .btn-nove { background: #9932cc; color: #fff; }
+        .btn-doze { background: #dc143c; color: #fff; }
+        .btn-correr { background: #666; color: #fff; }
+
+        .status-jogo {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #aaa;
+        }
     </style>
 </head>
 <body>
-
-<div class="cabecalho">
-    <div class="logo-area">
-        <span class="logo-emoji">⚔️</span>
-        <span class="titulo-principal" style="font-size: 24px;">⚔️ ARENA DOS JOGADORES</span>
-
-        <span class="perfil-canto" onclick="mostrarTela('tela-perfil')">👤</span>
-    </div>
-</div>
-<!-- TELA PRINCIPAL -->
-<div id="tela-principal" class="tela ativa tela-principal-conteudo">
-    <h2 class="boas-vindas">Bem-vindo!</h2>
-    <p class="slogan">Onde os campeões se encontram</p>
-    
-    <div class="botoes-inicio">
-        <button class="btn btn-entrar" onclick="mostrarTela('tela-login')">🔑 Entrar</button>
-        <button class="btn btn-cadastro" onclick="mostrarTela('tela-cadastro')">📝 Criar Conta</button>
-    </div>
-</div>
-
-<!-- TELA LOGIN -->
-<div id="tela-login" class="tela">
-    <span class="voltar" onclick="mostrarTela('tela-principal')">← Voltar</span>
-    <h2 style="color: #d4af37; text-align: center; margin-bottom: 20px; font-size: 24px;">🔑 Entrar</h2>
-    
-    <div id="msg-login" class="mensagem"></div>
-    
-    <input type="email" id="login-email" class="input" placeholder="Seu e-mail">
-    <input type="password" id="login-senha" class="input" placeholder="Sua senha">
-    
-    <button class="btn btn-entrar" onclick="fazerLogin()">Entrar</button>
-</div>
-
-<!-- TELA CADASTRO -->
-<div id="tela-cadastro" class="tela">
-    <span class="voltar" onclick="mostrarTela('tela-principal')">← Voltar</span>
-    <h2 style="color: #d4af37; text-align: center; margin-bottom: 20px; font-size: 24px;">📝 Criar Conta</h2>
-    
-    <div id="msg-cadastro" class="mensagem"></div>
-    
-    <input type="email" id="cadastro-email" class="input" placeholder="Seu e-mail">
-    <input type="password" id="cadastro-senha" class="input" placeholder="Crie uma senha (mínimo 6 caracteres)">
-    
-    <button class="btn btn-entrar" onclick="fazerCadastro()">Criar Conta</button>
-</div>
-
-<!-- TELA JOGOS -->
-<div id="tela-jogos" class="tela">
-    <span class="voltar" onclick="sair()">← Sair</span>
-    <h2 class="jogos-titulo" style="font-size: 28px; margin: 30px 0 50px;">🎮 Escolha seu Jogo</h2>
-    
-    <div class="jogos-grid">
-        <div class="jogo-card truco" onclick="abrirJogo('Truco')" style="
-            background: linear-gradient(135deg, #0f4d2c, #166534);
-            border: 3px solid #4ade80;
-            padding: 35px 25px;
-        ">
-            <div style="font-size: 80px; margin-bottom: 20px;">🃏</div>
-            <div style="font-size: 28px; font-weight: bold; color: #fcd34d; margin-bottom: 8px;">TRUCO</div>
-            <div style="font-size: 16px; color: #bbf7d0;">Jogue truco com parceiros e adversários</div>
-        </div>
-        
-        <div class="jogo-card dominó" onclick="abrirJogo('Dominó')" style="
-            background: linear-gradient(135deg, #372474, #2e1065);
-            border: 3px solid #c4b5fd;
-            padding: 35px 25px;
-        ">
-            <div style="font-size: 80px; margin-bottom: 20px;">🀄</div>
-            <div style="font-size: 28px; font-weight: bold; color: #c4b5fd; margin-bottom: 8px;">DOMINÓ</div>
-            <div style="font-size: 16px; color: #ddd6fe;">Em breve novas salas e partidas</div>
-        </div>
-    </div>
-    
-    <p class="mais-jogos-texto" style="margin-top: 40px; font-size: 16px;">Mais jogos em breve... 🚀</p>
-</div>
-
-
-<!-- TELA PERFIL -->
-<div id="tela-perfil" class="tela">
-    <span class="voltar" onclick="mostrarTela('tela-jogos')">← Voltar aos Jogos</span>
-    <h2 class="perfil-titulo">👤 Meu Perfil</h2>
-    
-    <div class="perfil-caixa">
-        <p><strong>E-mail:</strong> <span id="perfil-email"></span></p>
-        <p><strong>Pontos:</strong> <span id="saldo-pontos">100</span></p>
-    </div>
-    
-    <p style="color: #888; font-size: 14px; margin-top: 20px; text-align: center;">
-        Histórico de partidas e ranking em breve! 🚀
-    </p>
-    
-    <button class="btn btn-sair" onclick="sair()">🚪 Sair</button>
-</div>
-<!-- TELA TRUCO -->
-<div id="tela-truco" class="tela">
-    <span class="voltar" onclick="mostrarTela('tela-jogos')">← Voltar aos Jogos</span>
-    <h2 style="color: #d4af37; text-align: center; margin-bottom: 15px; font-size: 22px;">🃏 TRUCO</h2>
-    
-    <div class="placar">
-        <div class="placar-time">
-            <div class="placar-nome">Nós</div>
-            <div class="placar-pontos" id="pontos-nos">0</div>
-        </div>
-        <div class="placar-centro">
-            <div>Rodada</div>
-            <div style="font-weight: bold; font-size: 18px;">1</div>
-        </div>
-        <div class="placar-time">
-            <div class="placar-nome">Eles</div>
-            <div class="placar-pontos" id="pontos-eles">0</div>
-        </div>
-    </div>
-    
-    <div class="mesa-truco">
-        <div class="jogador-label jogador2">👤 Jogador 2</div>
-        
-        <div class="cartas-jogador-mesa jogador2" style="top: 55px; justify-content: center; left: 50%; transform: translateX(-50%);">
-            <div class="carta-mesa-verso"></div>
-            <div class="carta-mesa-verso"></div>
-            <div class="carta-mesa-verso"></div>
-        </div>
-        
-        <div class="jogador-label jogador3">👤 Jogador 3</div>
-        <div class="jogador-label jogador-parceiro">👤 Você</div>
-        
-        <div class="mensagem-mesa" id="mensagem-mesa">Boa sorte! Comece a partida 🎯</div>
-        
-        <div class="caixa-manilhas">
-            <div class="titulo">📊 MANILHAS</div>
-            <div class="manilhas-simbolos">🔟🚩🏅👑</div>
-            <div class="legenda">10 > J > Q > K > A</div>
-        </div>
-    </div>
-    
-    <div class="suas-cartas-area">
-        <div class="suas-cartas-titulo">🃏 Suas cartas</div>
-        <div>
-            <div class="carta-jogador" onclick="jogarCarta(this)">
-                <span class="carta-numero">7</span>
-                <span class="carta-naipe carta-cor-vermelha">♥</span>
-            </div>
-            <div class="carta-jogador" onclick="jogarCarta(this)">
-                <span class="carta-numero">Q</span>
-                <span class="carta-naipe carta-cor-preta">♠</span>
-            </div>
-            <div class="carta-jogador" onclick="jogarCarta(this)">
-                <span class="carta-numero">A</span>
-                <span class="carta-naipe carta-cor-vermelha">♦</span>
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+        <div class="logo-area">
+            <span class="logo-icon">⚔️</span>
+            <div>
+                <h1 class="titulo-principal">ARENA DOS JOGADORES</h1>
+                <p class="subtitulo">Onde os campeões se encontram</p>
             </div>
         </div>
-    </div>
-    
-    <div class="botoes-acao">
-        <button class="btn btn-truco" onclick="pedirTruco()">TRUCO</button>
-        <button class="btn btn-seis" onclick="pedirSeis()">SEIS</button>
-        <button class="btn btn-nove" onclick="pedirNove()">NOVE</button>
-        <button class="btn btn-doze" onclick="pedirDoze()">DOZE</button>
-        <button class="btn btn-correr" onclick="correr()">CORRER</button>
-        <button class="btn btn-aceitar" onclick="aceitar()">ACEITAR</button>
-    </div>
-    
-    <div class="area-reacoes">
-        <div class="reacoes-titulo">Reações:</div>
-        <button class="btn-reacao" onclick="mostrarReacao('😎')">😎</button>
-        <button class="btn-reacao" onclick="mostrarReacao('😤')">😤</button>
-        <button class="btn-reacao" onclick="mostrarReacao('👏')">👏</button>
-        <button class="btn-reacao" onclick="mostrarReacao('💪')">💪</button>
-        <div class="emoji-exibido" id="emoji-exibido"></div>
-    </div>
-</div>
+        <div class="perfil-icon">👤</div>
+    </header>
 
-<!-- TELA DOMINÓ -->
-<div id="tela-domino" class="tela">
-    <span class="voltar" onclick="mostrarTela('tela-jogos')">← Voltar aos Jogos</span>
-    <h2 style="color: #d4af37; text-align: center; margin-bottom: 30px; font-size: 22px;">🀄 DOMINÓ</h2>
-    
-    <div style="text-align: center; padding: 40px 20px;">
-        <div style="font-size: 80px; margin-bottom: 20px;">🀄</div>
-        <h3 style="font-size: 22px; color: #fff; margin-bottom: 10px;">Em desenvolvimento...</h3>
-        <p style="color: #888; font-size: 15px;">O jogo de Dominó chegará em breve! 🚀</p>
-        <button class="btn btn-entrar" style="max-width: 250px; margin-top: 30px;" onclick="mostrarTela('tela-jogos')">Voltar aos Jogos</button>
+    <!-- TELA DE ESCOLHA DE JOGOS -->
+    <div id="tela-escolha" class="tela ativa">
+        <h2 class="jogos-titulo">🎮 Escolha seu Jogo</h2>
+        
+        <div class="jogos-grid">
+            <!-- CARD TRUCO -->
+            <div class="jogo-card truco-card" onclick="abrirTruco()">
+                <img src="https://images.unsplash.com/photo-1588345921523-48348e79048b?w=300&h=300&fit=crop" alt="Cartas de Truco" class="jogo-imagem">
+                <div class="jogo-info">
+                    <h3 class="jogo-nome">Truco</h3>
+                    <p class="jogo-desc">Jogue truco com parceiros e adversários</p>
+                </div>
+            </div>
+
+            <!-- CARD DOMINÓ -->
+            <div class="jogo-card domino-card" onclick="abrirDomino()">
+                <img src="https://images.unsplash.com/photo-1611509654558-433213565c12?w=300&h=300&fit=crop" alt="Dominó" class="jogo-imagem">
+                <div class="jogo-info">
+                    <h3 class="jogo-nome">Dominó</h3>
+                    <p class="jogo-desc">Em breve novas salas e partidas</p>
+                </div>
+            </div>
+        </div>
+        
+        <p class="mais-jogos">Mais jogos em breve... 🪙</p>
     </div>
-</div>
+    <!-- TELA DO TRUCO -->
+    <div id="tela-truco" class="tela">
+        <span class="voltar" onclick="voltar()">← Sair</span>
+        <div class="tela-jogo">
+            <h2>🃏 TRUCO</h2>
+            
+            <div class="mesa-truco">
+                <div class="carta-vira">🂡</div>
+            </div>
 
-<script>
-let usuarioLogado = null;
+            <div class="botoes-jogo">
+                <button class="btn btn-truco" onclick="mostrarMsg('Você pediu TRUCO!')">Truco</button>
+                <button class="btn btn-seis" onclick="mostrarMsg('Você pediu SEIS!')">6</button>
+                <button class="btn btn-nove" onclick="mostrarMsg('Você pediu NOVE!')">9</button>
+                <button class="btn btn-doze" onclick="mostrarMsg('Você pediu DOZE!')">12</button>
+                <button class="btn btn-correr" onclick="mostrarMsg('Você correu!')">Correr</button>
+            </div>
 
-function mostrarTela(idTela) {
-    document.querySelectorAll('.tela').forEach(tela => tela.classList.remove('ativa'));
-    document.getElementById(idTela).classList.add('ativa');
-}
+            <p class="status-jogo" id="status-msg">Bem-vindo à mesa de Truco!</p>
+        </div>
+    </div>
 
-function fazerLogin() {
-    const email = document.getElementById('login-email').value;
-    const senha = document.getElementById('login-senha').value;
-    const msg = document.getElementById('msg-login');
-    
-    if (!email || !senha) {
-        msg.textContent = '⚠️ Preencha todos os campos!';
-        msg.className = 'mensagem aviso';
-        msg.style.display = 'block';
-        return;
-    }
-    
-    const usuarioSalvo = localStorage.getItem('usuario_' + email);
-    if (usuarioSalvo) {
-        const dados = JSON.parse(usuarioSalvo);
-        if (dados.senha === senha) {
-            usuarioLogado = dados;
-            localStorage.setItem('logado', email);
-            mostrarTela('tela-jogos');
-            return;
+    <!-- TELA DO DOMINO -->
+    <div id="tela-domino" class="tela">
+        <span class="voltar" onclick="voltar()">← Sair</span>
+        <div class="tela-jogo">
+            <h2>🎲 DOMINÓ</h2>
+            <p style="margin-top: 100px; font-size: 20px; color: #aaa;">🚧 Em construção...<br/>Em breve novas salas e partidas!</p>
+        </div>
+    </div>
+    <script>
+        function abrirTruco() {
+            document.getElementById('tela-escolha').classList.remove('ativa');
+            document.getElementById('tela-truco').classList.add('ativa');
+            window.scrollTo(0, 0);
         }
-    }
-    
-    msg.textContent = '❌ E-mail ou senha incorretos!';
-    msg.className = 'mensagem erro';
-    msg.style.display = 'block';
-}
 
-function fazerCadastro() {
-    const email = document.getElementById('cadastro-email').value;
-    const senha = document.getElementById('cadastro-senha').value;
-    const msg = document.getElementById('msg-cadastro');
-    
-    if (!email || !senha) {
-        msg.textContent = '⚠️ Preencha todos os campos!';
-        msg.className = 'mensagem aviso';
-        msg.style.display = 'block';
-        return;
-    }
-    
-    if (senha.length < 6) {
-        msg.textContent = '⚠️ Use pelo menos 6 caracteres na senha!';
-        msg.className = 'mensagem aviso';
-        msg.style.display = 'block';
-        return;
-    }
-    
-    localStorage.setItem('usuario_' + email, JSON.stringify({ email, senha, pontos: 100 }));
-    msg.textContent = '✅ Conta criada! Faça login agora.';
-    msg.className = 'mensagem sucesso';
-    msg.style.display = 'block';
-    
-    setTimeout(() => mostrarTela('tela-login'), 1500);
-}
-
-function sair() {
-    usuarioLogado = null;
-    localStorage.removeItem('logado');
-    mostrarTela('tela-principal');
-}
-
-function abrirJogo(nome) {
-    if (!usuarioLogado) {
-        alert('⚠️ Faça login primeiro!');
-        mostrarTela('tela-login');
-        return;
-    }
-    
-    if (nome === 'Truco') {
-        mostrarTela('tela-truco');
-    } else if (nome === 'Dominó') {
-        mostrarTela('tela-domino');
-    }
-}
-
-function jogarCarta(el) {
-    el.style.transform = 'scale(1.15)';
-    el.style.boxShadow = '0 0 15px #d4af37';
-    setTimeout(() => {
-        el.style.transform = '';
-        el.style.boxShadow = '';
-    }, 500);
-}
-
-function pedirTruco() {
-    document.getElementById('mensagem-mesa').textContent = '🤔 Você pediu TRUCO! Esperando resposta...';
-}
-function pedirSeis() {
-    document.getElementById('mensagem-mesa').textContent = '😱 Você pediu SEIS!';
-}
-function pedirNove() {
-    document.getElementById('mensagem-mesa').textContent = '🔥 Você pediu NOVE!';
-}
-function pedirDoze() {
-    document.getElementById('mensagem-mesa').textContent = '💥 Você pediu DOZE!';
-}
-function correr() {
-    document.getElementById('mensagem-mesa').textContent = '🏃 Você correu!';
-}
-function aceitar() {
-    document.getElementById('mensagem-mesa').textContent = '✅ Aceito! Vamos jogar!';
-}
-
-function mostrarReacao(emoji) {
-    const el = document.getElementById('emoji-exibido');
-    el.textContent = emoji;
-    el.style.transform = 'scale(1.5)';
-    setTimeout(() => {
-        el.style.transform = '';
-        el.textContent = '';
-    }, 2000);
-}
-
-window.onload = function() {
-    const logado = localStorage.getItem('logado');
-    if (logado) {
-        const dados = JSON.parse(localStorage.getItem('usuario_' + logado));
-        if (dados) {
-            usuarioLogado = dados;
-            mostrarTela('tela-jogos');
+        function abrirDomino() {
+            document.getElementById('tela-escolha').classList.remove('ativa');
+            document.getElementById('tela-domino').classList.add('ativa');
+            window.scrollTo(0, 0);
         }
-    }
-};
-</script>
+
+        function voltar() {
+            document.querySelectorAll('.tela').forEach(t => t.classList.remove('ativa'));
+            document.getElementById('tela-escolha').classList.add('ativa');
+            window.scrollTo(0, 0);
+        }
+
+        function mostrarMsg(texto) {
+            document.getElementById('status-msg').textContent = texto;
+        }
+    </script>
 
 </body>
 </html>

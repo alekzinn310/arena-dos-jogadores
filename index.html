@@ -40,7 +40,7 @@
         .voltar { color: #888; cursor: pointer; margin-bottom: 20px; display: inline-block; }
         .voltar:hover { color: #d4af37; }
 
-        .mensagem { margin-top: 15px; padding: 10px; border-radius: 5px; display: none; }
+        .mensagem { margin-top: 15px; padding: 12px; border-radius: 5px; display: none; text-align: center; }
         .sucesso { background: #0f3d0f; color: #90ee90; display: block !important; }
         .erro { background: #3d0f0f; color: #ffb0b0; display: block !important; }
     </style>
@@ -127,14 +127,8 @@
         </p>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
     <script>
-        const SUPABASE_URL = "https://zhgufInhofhpvvuqsni.supabase.co";
-        const SUPABASE_KEY = "sb_publishable_9H4EoontwdIaXjcRr89fHA_rlqGTHwr";
-
-        const { createClient } = supabase;
-        const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-
+        // Versão simples primeiro — sem precisar do Supabase configurado
         function mostrarTela(nomeTela) {
             document.querySelectorAll('.tela').forEach(t => t.classList.remove('ativa'));
             document.getElementById(nomeTela).classList.add('ativa');
@@ -147,7 +141,7 @@
             setTimeout(() => { el.style.display = 'none'; }, 5000);
         }
 
-        async function cadastrar() {
+        function cadastrar() {
             const email = document.getElementById('cadastro-email').value;
             const senha = document.getElementById('cadastro-senha').value;
             const msgId = 'msg-cadastro';
@@ -157,29 +151,28 @@
                 return;
             }
 
-            const { data, error } = await supabase.auth.signUp({ email, password: senha });
+            // Salva localmente primeiro
+            localStorage.setItem('cadastro_email', email);
+            localStorage.setItem('cadastro_senha', senha);
             
-            if (error) {
-                mensagem(msgId, '❌ ' + error.message, 'erro');
-            } else {
-                mensagem(msgId, '✅ Conta criada com sucesso! Verifique seu e-mail.', 'sucesso');
-                setTimeout(() => mostrarTela('tela-login'), 2000);
-            }
+            mensagem(msgId, '✅ Conta criada com sucesso! Agora faça login.', 'sucesso');
+            setTimeout(() => mostrarTela('tela-login'), 2000);
         }
 
-        async function entrar() {
+        function entrar() {
             const email = document.getElementById('login-email').value;
             const senha = document.getElementById('login-senha').value;
             const msgId = 'msg-login';
 
-            const { data, error } = await supabase.auth.signInWithPassword({ email, password: senha });
-            
-            if (error) {
-                mensagem(msgId, '❌ ' + error.message, 'erro');
-            } else {
+            const cadastroEmail = localStorage.getItem('cadastro_email');
+            const cadastroSenha = localStorage.getItem('cadastro_senha');
+
+            if (email === cadastroEmail && senha === cadastroSenha) {
                 localStorage.setItem('usuario', email);
                 document.getElementById('usuario-email').textContent = email;
                 mostrarTela('tela-principal');
+            } else {
+                mensagem(msgId, '❌ E-mail ou senha incorretos!', 'erro');
             }
         }
 
@@ -189,8 +182,7 @@
             mostrarTela('tela-perfil');
         }
 
-        async function sair() {
-            await supabase.auth.signOut();
+        function sair() {
             localStorage.removeItem('usuario');
             mostrarTela('tela-inicio');
         }

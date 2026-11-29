@@ -6,97 +6,108 @@
     <title>Arena dos Jogadores</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
-        body { background: linear-gradient(180deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%); color: #fff; min-height: 100vh; }
+        body { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); color: #fff; min-height: 100vh; }
 
-        /* TELA DE LOGIN / BOAS-VINDAS */
+        /* ============= TELA DE LOGIN ============= */
         .tela-login {
             position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
-            background: linear-gradient(180deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             z-index: 2000; padding: 20px;
         }
         .tela-login.escondida { display: none; }
-        .login-logo { font-size: 60px; margin-bottom: 10px; }
-        .login-titulo { font-size: 32px; color: #ffd700; margin-bottom: 5px; text-align: center; }
-        .login-subtitulo { color: #aaa; margin-bottom: 40px; text-align: center; }
+        .login-logo { font-size: 70px; margin-bottom: 10px; }
+        .login-titulo { font-size: 36px; color: #ffd700; margin-bottom: 5px; text-align: center; text-shadow: 0 0 20px rgba(255,215,0,0.3); }
+        .login-subtitulo { color: #aaa; margin-bottom: 40px; text-align: center; font-size: 16px; }
         .login-card {
-            background: #1a1a2e; padding: 35px 25px; border-radius: 15px;
-            border: 2px solid #ffd700; width: 100%; max-width: 380px;
+            background: linear-gradient(145deg, #252547, #1a1a38); padding: 40px 30px; border-radius: 20px;
+            border: 2px solid #ffd700; width: 100%; max-width: 400px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
         }
-        .login-card h2 { text-align: center; color: #ffd700; margin-bottom: 25px; font-size: 20px; }
-        .grupo-input { margin-bottom: 20px; }
-        .grupo-input label { display: block; margin-bottom: 8px; color: #ddd; font-size: 14px; }
+        .login-card h2 { text-align: center; color: #ffd700; margin-bottom: 30px; font-size: 22px; }
+        .grupo-input { margin-bottom: 22px; }
+        .grupo-input label { display: block; margin-bottom: 8px; color: #ddd; font-size: 15px; }
         .grupo-input input {
-            width: 100%; padding: 12px 15px; border-radius: 8px;
-            border: 1px solid #444; background: #0f0f1a; color: #fff;
-            font-size: 16px; outline: none;
+            width: 100%; padding: 14px 16px; border-radius: 10px;
+            border: 1px solid #444; background: #121224; color: #fff;
+            font-size: 16px; outline: none; transition: 0.3s;
         }
-        .grupo-input input:focus { border-color: #ffd700; }
+        .grupo-input input:focus { border-color: #ffd700; box-shadow: 0 0 0 3px rgba(255,215,0,0.1); }
         .btn-login {
-            width: 100%; padding: 14px; background: linear-gradient(90deg, #ffd700, #d4af37);
-            color: #000; font-weight: bold; font-size: 16px; border: none;
-            border-radius: 8px; cursor: pointer; transition: 0.3s;
+            width: 100%; padding: 15px; background: linear-gradient(90deg, #ffd700, #ffb800);
+            color: #000; font-weight: bold; font-size: 17px; border: none;
+            border-radius: 10px; cursor: pointer; transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(255,215,0,0.3);
         }
-        .btn-login:hover { transform: scale(1.02); }
-        .login-texto { text-align: center; margin-top: 20px; font-size: 14px; color: #888; }
+        .btn-login:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,215,0,0.4); }
+        .login-texto { text-align: center; margin-top: 25px; font-size: 14px; color: #888; }
         .login-link { color: #ffd700; cursor: pointer; text-decoration: underline; }
-        .mensagem-erro { color: #ff6b6b; font-size: 13px; margin-top: 5px; display: none; }
+        .mensagem-erro { color: #ff6b6b; font-size: 13px; margin-top: 6px; display: none; }
 
-        /* CABEÇALHO */
+        /* ============= CABEÇALHO ============= */
         .cabecalho {
             display: flex; justify-content: space-between; align-items: center;
-            padding: 12px 15px; background: linear-gradient(90deg, rgba(26,26,26,0.95), rgba(30,30,50,0.95));
-            border-bottom: 2px solid #d4af37; position: sticky; top: 0; z-index: 100; display: none;
+            padding: 15px 20px; background: linear-gradient(90deg, #1e1e38, #252550);
+            border-bottom: 2px solid #ffd700; position: sticky; top: 0; z-index: 100; display: none;
         }
         .cabecalho.visivel { display: flex; }
-        .logo-area { display: flex; align-items: center; gap: 10px; }
-        .logo-icon { font-size: 24px; }
-        .titulo-principal { font-size: 20px; font-weight: bold; color: #d4af37; }
-        .subtitulo { font-size: 12px; color: #aaa; }
-        .btn-voltar {
-            background: none; border: none; color: #ffd700; font-size: 16px;
-            cursor: pointer; display: flex; align-items: center; gap: 5px;
+        .esquerda-cabecalho { display: flex; align-items: center; gap: 12px; }
+        .perfil-avatar {
+            width: 45px; height: 45px; background: linear-gradient(135deg, #ffd700, #ff8c00);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 24px; color: #000; font-weight: bold;
         }
+        .perfil-nome { font-size: 16px; font-weight: 600; color: #ffd700; }
+        .logo-area { display: flex; align-items: center; gap: 8px; }
+        .logo-icon { font-size: 26px; }
+        .titulo-principal { font-size: 18px; font-weight: bold; color: #ffd700; }
         .btn-sair {
-            background: #dc3545; color: #fff; border: none; padding: 6px 12px;
-            border-radius: 6px; font-size: 14px; cursor: pointer;
+            background: linear-gradient(90deg, #dc3545, #c82333); color: #fff; border: none;
+            padding: 8px 18px; border-radius: 8px; font-size: 14px; cursor: pointer;
+            font-weight: bold; transition: 0.3s;
         }
+        .btn-sair:hover { transform: scale(1.05); }
 
-        /* TELA PRINCIPAL — ARENA DOS JOGADORES */
-        .tela-principal { max-width: 480px; margin: 40px auto; padding: 20px; display: none; }
+        /* ============= TELA PRINCIPAL - ARENA ============= */
+        .tela-principal { max-width: 500px; margin: 30px auto; padding: 20px; display: none; }
         .tela-principal.ativa { display: block; }
-        .tela-principal h1 { text-align: center; color: #ffd700; margin-bottom: 10px; font-size: 28px; }
-        .tela-principal .bemvindo { text-align: center; color: #aaa; margin-bottom: 40px; font-size: 15px; }
-        .lista-jogos { display: flex; flex-direction: column; gap: 20px; }
+        .tela-principal h1 { text-align: center; color: #ffd700; margin-bottom: 8px; font-size: 30px; }
+        .tela-principal .bemvindo { text-align: center; color: #aaa; margin-bottom: 40px; font-size: 16px; }
+        .lista-jogos { display: flex; flex-direction: column; gap: 25px; }
         .cartao-jogo {
-            padding: 30px; border-radius: 15px; cursor: pointer; transition: 0.3s;
+            padding: 35px 25px; border-radius: 20px; cursor: pointer; transition: 0.3s;
             border: 3px solid transparent; text-align: center;
+            display: flex; align-items: center; gap: 20px;
         }
-        .cartao-jogo:hover { transform: scale(1.03); border-color: #ffd700; }
-        .jogo-truco { background: linear-gradient(135deg, #2e8b57, #1e6b47); }
-        .jogo-dominó { background: linear-gradient(135deg, #4b0082, #2e0854); opacity: 0.7; cursor: not-allowed; }
-        .emoji-jogo { font-size: 45px; margin-bottom: 10px; }
-        .nome-jogo { font-size: 22px; font-weight: bold; margin-bottom: 5px; }
-        .desc-jogo { font-size: 14px; opacity: 0.8; }
+        .cartao-jogo:hover { transform: translateY(-5px); border-color: #ffd700; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+        .jogo-truco {
+            background: linear-gradient(135deg, #2e8b57 0%, #3cb371 50%, #20b2aa 100%);
+        }
+        .jogo-dominó {
+            background: linear-gradient(135deg, #8b4513 0%, #a0522d 50%, #cd853f 100%);
+        }
+        .jogo-icone { font-size: 55px; }
+        .jogo-info { text-align: left; }
+        .nome-jogo { font-size: 24px; font-weight: bold; margin-bottom: 6px; }
+        .desc-jogo { font-size: 14px; opacity: 0.9; }
 
-        /* TELA DE ESCOLHA DE JOGADORES */
-        .tela-inicio { max-width: 480px; margin: 40px auto; padding: 20px; text-align: center; display: none; }
-        .tela-inicio.ativa { display: block; }
-        .tela-inicio h2 { color: #ffd700; margin-bottom: 40px; font-size: 26px; }
+        /* ============= TELA ESCOLHA DE JOGADORES ============= */
+        .tela-escolha { max-width: 480px; margin: 40px auto; padding: 20px; text-align: center; display: none; }
+        .tela-escolha.ativa { display: block; }
+        .tela-escolha h2 { color: #ffd700; margin-bottom: 40px; font-size: 26px; }
         .opcoes-jogadores { display: flex; flex-direction: column; gap: 20px; margin-top: 30px; }
         .btn-opcao {
-            padding: 25px 30px; font-size: 20px; font-weight: bold; border: 3px solid transparent;
+            padding: 25px 30px; font-size: 19px; font-weight: bold; border: 3px solid transparent;
             border-radius: 15px; cursor: pointer; transition: 0.3s;
+            background: linear-gradient(135deg, #4169e1, #1e90ff); color: #fff;
         }
-        .btn-opcao:hover { transform: scale(1.05); border-color: #ffd700; }
-        .btn-2p { background: linear-gradient(135deg, #2e8b57, #1e6b47); color: #fff; }
-        .btn-4p { background: linear-gradient(135deg, #4b0082, #2e0854); color: #fff; }
+        .btn-opcao:hover { transform: scale(1.03); border-color: #ffd700; }
         .btn-voltar-pequeno {
             background: transparent; border: none; color: #aaa; font-size: 16px;
             cursor: pointer; margin-top: 30px; text-decoration: underline;
         }
 
-        /* MODAL DE DESISTIR */
+        /* ============= MODAL ============= */
         .modal {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center;
@@ -104,8 +115,8 @@
         }
         .modal.ativo { display: flex; }
         .modal-conteudo {
-            background: #1a1a2e; padding: 30px; border-radius: 15px; border: 2px solid #ffd700;
-            text-align: center; max-width: 340px; width: 90%;
+            background: linear-gradient(145deg, #252547, #1a1a38); padding: 30px; border-radius: 15px;
+            border: 2px solid #ffd700; text-align: center; max-width: 340px; width: 90%;
         }
         .modal-conteudo h3 { color: #ffd700; margin-bottom: 15px; font-size: 18px; }
         .modal-conteudo p { color: #aaa; margin-bottom: 25px; font-size: 14px; }
@@ -113,87 +124,113 @@
         .btn-sim { background: #dc3545; color: #fff; padding: 10px 25px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
         .btn-nao { background: #28a745; color: #fff; padding: 10px 25px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
 
-        /* TELA DO JOGO */
-        .truco-container { max-width: 480px; margin: 0 auto; padding: 10px; display: none; }
-        .truco-container.ativo { display: block; }
-        .truco-container h2 { text-align: center; color: #ffd700; margin: 10px 0; font-size: 22px; }
+        /* ============= TELA DO JOGO - MESA QUADRADA 4 JOGADORES ============= */
+        .tela-jogo { max-width: 520px; margin: 0 auto; padding: 15px; display: none; }
+        .tela-jogo.ativa { display: block; }
+        .tela-jogo h2 { text-align: center; color: #ffd700; margin: 10px 0 20px; font-size: 22px; }
 
-        .placar-principal {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 15px; background: rgba(0,0,0,0.4); border-radius: 15px; margin-bottom: 15px;
+        .placar-superior {
+            display: flex; justify-content: space-around; align-items: center;
+            padding: 15px; background: rgba(0,0,0,0.4); border-radius: 12px; margin-bottom: 20px;
         }
-        .time { text-align: center; flex: 1; }
-        .time-nome { font-size: 13px; color: #aaa; margin-bottom: 5px; }
-        .time-pontos { font-size: 36px; font-weight: bold; color: #ffd700; }
-        .time-rodadas { font-size: 14px; color: #32cd32; margin-top: 5px; }
-        .versus { font-size: 16px; color: #666; padding: 0 10px; }
+        .time-placar { text-align: center; }
+        .time-nome-p { font-size: 13px; color: #aaa; }
+        .time-pontos-p { font-size: 28px; font-weight: bold; color: #ffd700; }
+        .info-partida { font-size: 13px; color: #888; text-align: center; }
 
-        .mesa {
-            background: #1e5a30; border: 8px solid #8b4513; border-radius: 50%;
-            width: 100%; height: 240px; margin: 10px auto; position: relative;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        /* MESA QUADRADA DE MADEIRA */
+        .mesa-quadrada {
+            width: 100%; max-width: 420px; height: 420px; margin: 0 auto;
+            background: linear-gradient(145deg, #8b5a2b 0%, #a0683c 25%, #8b5a2b 50%, #704214 75%, #8b5a2b 100%);
+            border: 12px solid #5c3317; border-radius: 16px;
+            position: relative; box-shadow: inset 0 0 40px rgba(0,0,0,0.4), 0 8px 25px rgba(0,0,0,0.5);
         }
-        .carta-vira { position: absolute; top: 10px; text-align: center; color: #ffd700; font-size: 12px; }
-        .carta-vira .carta { background: #ffd700; width: 55px; height: 80px; }
+        .mesa-interior {
+            position: absolute; top: 20px; left: 20px; right: 20px; bottom: 20px;
+            background: linear-gradient(145deg, #1e4d2b, #256638); border-radius: 8px;
+            display: flex; flex-direction: column; justify-content: space-between; padding: 10px;
+        }
 
+        /* POSIÇÕES DOS 4 JOGADORES */
+        .jogador-mesa {
+            position: absolute; display: flex; flex-direction: column; align-items: center;
+            gap: 5px;
+        }
+        .jogador-top { top: -55px; left: 50%; transform: translateX(-50%); }
+        .jogador-bottom { bottom: -55px; left: 50%; transform: translateX(-50%); }
+        .jogador-left { left: -65px; top: 50%; transform: translateY(-50%); }
+        .jogador-right { right: -65px; top: 50%; transform: translateY(-50%); }
+
+        .avatar-jogador {
+            width: 45px; height: 45px; background: linear-gradient(135deg, #ffd700, #ff8c00);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 22px; color: #000; font-weight: bold; border: 3px solid #fff;
+        }
+        .nome-jogador-mesa { font-size: 11px; color: #ddd; font-weight: 600; }
+        .pontos-jogador { font-size: 12px; color: #ffd700; font-weight: bold; }
+
+        /* ÁREA DAS CARTAS NA MESA */
+        .area-central {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            display: flex; gap: 15px; align-items: center; justify-content: center;
+        }
         .carta {
-            width: 60px; height: 88px; background: #fff; color: #000; border-radius: 8px;
+            width: 65px; height: 95px; background: #fff; color: #000; border-radius: 8px;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
-            font-weight: bold; font-size: 16px; box-shadow: 2px 2px 6px rgba(0,0,0,0.3);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: bold; font-size: 16px; box-shadow: 2px 4px 8px rgba(0,0,0,0.4);
+            cursor: pointer; transition: 0.2s; border: 2px solid #ddd;
         }
-        .carta:hover { transform: translateY(-6px); box-shadow: 0 8px 15px rgba(0,0,0,0.25); }
-        .carta-minha { border: 3px solid #ffd700; cursor: pointer; }
-        .carta-minha:hover {
-            transform: translateY(-10px) scale(1.08);
-            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.4);
+        .carta:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.4); }
+        .carta-minha { border-color: #ffd700; background: #fff; }
+        .carta-costas {
+            background: linear-gradient(135deg, #2c3e50, #34495e); color: transparent;
+            cursor: default; border: 2px solid #1a252f;
         }
-        .carta-oponente {
-            width: 52px; height: 78px; background: linear-gradient(135deg, #2a1a47, #1a1030);
-            border: 2px solid #6b44a8; border-radius: 8px; margin: 3px;
+        .carta-costas:hover { transform: none; }
+        .carta-vira-mesa {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
         }
-        .carta-jogada-op { position: absolute; top: 30%; left: 50%; transform: translate(-50%, -50%); border-color: #da70d6; }
-        .carta-jogada-eu { position: absolute; top: 60%; left: 50%; transform: translate(-50%, -50%); }
+        .carta-vira-mesa p { font-size: 10px; color: #ffd700; text-align: center; margin-bottom: 3px; }
 
-        .jogador-topo { text-align: center; margin-bottom: 5px; }
-        .jogador-topo span { font-size: 12px; color: #aaa; }
-        .cartas-oponente { display: flex; justify-content: center; margin-bottom: 10px; }
-        .minhas-cartas { display: flex; justify-content: center; gap: 6px; margin: 15px 0; }
-
-        .info-rodada {
-            text-align: center; padding: 8px; background: rgba(0,0,0,0.4); border-radius: 8px;
-            margin: 8px 0; font-size: 14px; color: #ccc;
+        /* MINHAS CARTAS NA MÃO */
+        .minhas-cartas {
+            display: flex; justify-content: center; gap: 10px; margin-top: 20px;
+            flex-wrap: wrap;
         }
-        .mensagem {
+        .minhas-cartas p { width: 100%; text-align: center; font-size: 13px; color: #888; margin-bottom: 8px; }
+
+        .mensagem-jogo {
             text-align: center; padding: 12px; background: rgba(0,0,0,0.5);
-            border-radius: 10px; margin: 10px 0; min-height: 50px; font-size: 15px;
+            border-radius: 10px; margin: 15px 0; font-size: 15px; min-height: 45px;
         }
-        .botoes { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-        .btn { padding: 10px 18px; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; transition: transform 0.2s; }
-        .btn:active { transform: scale(0.95); }
-        .btn-truco { background: #ffd700; color: #000; }
-        .btn-nova { background: #4169e1; color: #fff; width: 100%; margin-top: 10px; }
+        .botoes-jogo {
+            display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 15px;
+        }
+        .btn { padding: 12px 20px; border: none; border-radius: 8px; font-size: 15px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .btn-truco { background: linear-gradient(90deg, #ffd700, #ffb800); color: #000; }
+        .btn-nova { background: linear-gradient(90deg, #4169e1, #1e90ff); color: #fff; }
+        .btn-sair-jogo { background: #555; color: #fff; font-size: 13px; padding: 8px 15px; }
         .escondido { display: none !important; }
     </style>
 </head>
 <body>
-    <!-- TELA DE LOGIN / BOAS-VINDAS -->
+    <!-- ============= TELA DE LOGIN ============= -->
     <div class="tela-login" id="tela-login">
         <div class="login-logo">⚔️</div>
-        <h1 class="login-titulo">Arena dos Jogadores</h1>
+        <h1 class="login-titulo">ARENA DOS JOGADORES</h1>
         <p class="login-subtitulo">Onde os campeões se encontram</p>
         
         <div class="login-card">
             <h2 id="titulo-form">Entrar</h2>
             
             <div class="grupo-input">
-                <label for="input-email">Seu e-mail</label>
+                <label for="input-email">📧 Seu e-mail</label>
                 <input type="email" id="input-email" placeholder="seuemail@exemplo.com">
                 <div class="mensagem-erro" id="erro-email">Digite um e-mail válido</div>
             </div>
             
             <div class="grupo-input" id="grupo-nome" style="display: none;">
-                <label for="input-nome">Seu nome</label>
+                <label for="input-nome">👤 Seu nome</label>
                 <input type="text" id="input-nome" placeholder="Digite seu nome">
             </div>
             
@@ -205,354 +242,406 @@
         </div>
     </div>
 
-    <!-- CABEÇALHO -->
+    <!-- ============= CABEÇALHO ============= -->
     <header class="cabecalho" id="cabecalho">
-        <div class="logo-area">
-            <span class="logo-icon">⚔️</span>
+        <div class="esquerda-cabecalho">
+            <div class="perfil-avatar" id="cabecalho-avatar">J</div>
             <div>
-                <h1 class="titulo-principal">ARENA DOS JOGADORES</h1>
-                <p class="subtitulo" id="nome-usuario">Bem-vindo!</p>
+                <div class="perfil-nome" id="nome-usuario">Jogador</div>
+                <div style="font-size:11px; color:#888;">Online</div>
             </div>
         </div>
-        <div style="display: flex; gap: 15px; align-items: center;">
-            <button class="btn-sair" onclick="sairDaConta()">Sair</button>
+        <div class="logo-area">
+            <span class="logo-icon">🎮</span>
+            <span class="titulo-principal">ARENA</span>
         </div>
+        <button class="btn-sair" onclick="sairDaConta()">Sair</button>
     </header>
 
-    <!-- MODAL DE DESISTIR -->
+    <!-- ============= MODAL DE DESISTIR ============= -->
     <div class="modal" id="modal-desistir">
         <div class="modal-conteudo">
-            <h3>🚪 Deseja desistir da partida?</h3>
+            <h3>🚪 Deseja sair do jogo?</h3>
             <p>Você voltará para a escolha de jogadores</p>
             <div class="modal-botoes">
-                <button class="btn-sim" onclick="desistirPartida()">Sim, desistir</button>
-                <button class="btn-nao" onclick="fecharModalDesistir()">Não, continuar jogando</button>
-            </div>
-        </div>
+                <button class="btn-sim" onclick="desistirPartida()">Sim, sair</button>
+                <button class="btn-nao" onclick="fecharModalDesistir()">Continuar jogando</button>
+           
     </div>
 
-    <!-- TELA PRINCIPAL — ESCOLHA DE JOGO -->
-    <div class="tela-principal" id="tela-principal">
-        <h1>🎮 Escolha seu Jogo</h1>
-        <p class="bemvindo" id="saudacao-usuario">Bem-vindo à Arena!</p>
+    <!-- ============= TELA PRINCIPAL - ARENA DOS JOGADORES ============= -->
+    <main class="tela-principal" id="tela-principal">
+        <h1>⚔️ ARENA DOS JOGADORES</h1>
+        <p class="bemvindo">Escolha seu jogo e divirta-se!</p>
         
         <div class="lista-jogos">
-            <div class="cartao-jogo jogo-truco" onclick="abrirTelaJogadores()">
-                <div class="emoji-jogo">🃏</div>
-                <div class="nome-jogo">Truco Paulista</div>
-                <div class="desc-jogo">Jogue 1 contra 1 ou Dupla vs Dupla!</div>
+            <div class="cartao-jogo jogo-truco" onclick="abrirTruco()">
+                <div class="jogo-icone">🃏</div>
+                <div class="jogo-info">
+                    <div class="nome-jogo">TRUCO PAULISTA</div>
+                    <div class="desc-jogo">Jogue com seus amigos! 2 vs 2</div>
+                </div>
             </div>
+            
             <div class="cartao-jogo jogo-dominó">
-                <div class="emoji-jogo">🁣</div>
-                <div class="nome-jogo">Dominó</div>
-                <div class="desc-jogo">Em breve...</div>
+                <div class="jogo-icone">🁣</div>
+                <div class="jogo-info">
+                    <div class="nome-jogo">DOMINÓ</div>
+                    <div class="desc-jogo">Em breve disponível!</div>
+                </div>
             </div>
         </div>
-    </div>
+    </main>
 
-    <!-- TELA DE ESCOLHA DE JOGADORES -->
-    <div class="tela-inicio" id="tela-escolha-jogadores">
-        <h2>🃏 Truco Paulista 🃏</h2>
-        <p style="font-size:18px; color:#ccc;">Com quantos jogadores?</p>
-        <div class="opcoes-jogadores">
-            <button class="btn-opcao btn-2p" onclick="iniciarJogo(2)">
-                😎 🤖<br>
-                <strong>2 Jogadores</strong><br>
-                <small>Você vs Computador</small>
-            </button>
-            <button class="btn-opcao btn-4p" onclick="iniciarJogo(4)">
-                😎 🤝 🤖 🤝 😎<br>
-                <strong>4 Jogadores</strong><br>
-                <small>Dupla vs Dupla</small>
-            </button>
-        </div>
-        <button class="btn-voltar-pequeno" onclick="voltarParaArena()">← Voltar para os jogos</button>
-    </div>
-
-    <!-- TELA DO JOGO DE TRUCO -->
-    <div class="truco-container" id="tela-jogo">
-        <h2>🃏 TRUCO PAULISTA 🃏</h2>
-
-        <div class="placar-principal">
-            <div class="time">
-                <div class="time-nome">😎 Sua Equipe</div>
-                <div class="time-pontos" id="meus-pontos">0</div>
-                <div class="time-rodadas" id="minhas-rodadas">Rodadas: 0/3</div>
+    <!-- ============= TELA DO TRUCO ============= -->
+    <section class="tela-jogo" id="tela-truco">
+        <h2>🃏 TRUCO PAULISTA</h2>
+        
+        <!-- PLACAR SUPERIOR -->
+        <div class="placar-superior">
+            <div class="time-placar">
+                <div class="time-nome-p">Sua Equipe</div>
+                <div class="time-pontos-p" id="pontos-meu">0</div>
             </div>
-            <div class="versus">VS</div>
-            <div class="time">
-                <div class="time-nome">🤖 Equipe Adversária</div>
-                <div class="time-pontos" id="pc-pontos">0</div>
-                <div class="time-rodadas" id="pc-rodadas">Rod
-<script>
-let modoCadastro = false;
-let nomeUsuario = '';
-const ordemCartas = {
-    '4': 1, '5': 2, '6': 3, '7': 4,
-    'Q': 5, 'J': 6, 'K': 7, 'A': 8, '2': 9, '3': 10
-};
-const naipes = ['♦', '♥', '♠', '♣'];
-const forcaManilha = { '♦': 12, '♥': 13, '♠': 14, '♣': 15 };
+            <div class="info-partida">
+                Rodada <span id="num-rodada">1</span>/3<br>
+                <span id="status-jogo">Seu turno — jogue uma carta!</span>
+            </div>
+            <div class="time-placar">
+                <div class="time-nome-p">Adversários</div>
+                <div class="time-pontos-p" id="pontos-adv">0</div>
+            </div>
+        </div>
 
-let baralho = [], minhasCartas = [], pcCartas = [], cartaVira = null, manilhas = [];
-let meusPontos = 0, pcPontos = 0, minhasRodadas = 0, pcRodadas = 0, numeroRodada = 1;
-let minhaCartaJogada = null, pcCartaJogada = null, rodadaEmAndamento = false;
+        <!-- MESA QUADRADA DE MADEIRA - 4 JOGADORES -->
+        <div class="mesa-quadrada">
+            <!-- Jogador de Cima -->
+            <div class="jogador-mesa jogador-top">
+                <div class="avatar-jogador">🤖</div>
+                <div class="nome-jogador-mesa">Jogador 2</div>
+                <div class="pontos-jogador" id="p2-pontos">0</div>
+                <div class="area-cartas-op" id="cartas-p2">
+                    <div class="carta carta-costas">🂠</div>
+                    <div class="carta carta-costas">🂠</div>
+                    <div class="carta carta-costas">🂠</div>
+                </div>
+            </div>
 
-// TELA DE LOGIN / CADASTRO
-function mostrarCadastro() {
-    modoCadastro = !modoCadastro;
-    const titulo = document.getElementById('titulo-form');
-    const grupoNome = document.getElementById('grupo-nome');
-    const rodape = document.getElementById('texto-rodape');
-    const btnEntrar = document.getElementById('btn-entrar');
-    
-    if (modoCadastro) {
-        titulo.textContent = 'Criar Conta';
-        grupoNome.style.display = 'block';
-        rodape.innerHTML = 'Já tem conta? <span class="login-link" onclick="mostrarCadastro()">Entrar</span>';
-        btnEntrar.textContent = 'Criar e Entrar';
-    } else {
-        titulo.textContent = 'Entrar';
-        grupoNome.style.display = 'none';
-        rodape.innerHTML = 'Não tem conta? <span class="login-link" onclick="mostrarCadastro()">Criar conta</span>';
-        btnEntrar.textContent = 'Entrar';
-    }
-    document.getElementById('erro-email').style.display = 'none';
-}
+            <!-- Jogador da Esquerda -->
+            <div class="jogador-mesa jogador-left">
+                <div class="avatar-jogador">👤</div>
+                <div class="nome-jogador-mesa">Jogador 3</div>
+                <div class="pontos-jogador" id="p3-pontos">0</div>
+                <div class="area-cartas-op" id="cartas-p3">
+                    <div class="carta carta-costas">🂠</div>
+                    <div class="carta carta-costas">🂠</div>
+                    <div class="carta carta-costas">🂠</div>
+                </div>
+            </div>
 
-function validarEmail(email) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
+            <!-- Jogador da Direita -->
+            <div class="jogador-mesa jogador-right">
+                <div class="avatar-jogador">👤</div>
+                <div class="nome-jogador-mesa">Jogador 4</div>
+                <div class="pontos-jogador" id="p4-pontos">0</div>
+                <div class="area-cartas-op" id="cartas-p4">
+                    <div class="carta carta-costas">🂠</div>
+                    <div class="carta carta-costas">🂠</div>
+                    <div class="carta carta-costas">🂠</div>
+                </div>
+            </div>
 
-function validarEEntrar() {
-    const email = document.getElementById('input-email').value.trim();
-    const erroEmail = document.getElementById('erro-email');
-    
-    if (!validarEmail(email)) {
-        erroEmail.style.display = 'block';
-        return;
-    }
-    erroEmail.style.display = 'none';
-    
-    if (modoCadastro) {
-        nomeUsuario = document.getElementById('input-nome').value.trim() || 'Jogador';
-    } else {
-        nomeUsuario = localStorage.getItem('nomeUsuario') || 'Jogador';
-    }
-    
-    localStorage.setItem('nomeUsuario', nomeUsuario);
-    entrarNaArena();
-}
+            <!-- Carta Virada no Centro -->
+            <div class="carta-vira-mesa" id="carta-vira">
+                <p>Carta Virada</p>
+                <div class="carta" id="carta-vira-conteudo">4♥</div>
+            </div>
 
-function entrarNaArena() {
-    document.getElementById('tela-login').classList.add('escondida');
-    document.getElementById('cabecalho').classList.add('visivel');
-    document.getElementById('tela-principal').classList.add('ativa');
-    document.getElementById('saudacao-usuario').textContent = `Bem-vindo, ${nomeUsuario}! Escolha seu jogo:`;
-    document.getElementById('nome-usuario').textContent = nomeUsuario;
-}
+            <!-- Cartas jogadas na mesa -->
+            <div class="area-central" id="cartas-na-mesa">
+                <!-- Cartas aparecem aqui durante o jogo -->
+            </div>
+        </div>
 
-function sairDaConta() {
-    if (confirm('Deseja realmente sair?')) {
-        localStorage.removeItem('nomeUsuario');
-        location.reload();
-    }
-}
+        <!-- MINHAS CARTAS NA MÃO -->
+        <div class="minhas-cartas">
+            <p>Suas cartas — toque para jogar:</p>
+            <div id="minhas-cartas-mao">
+                <!-- Cartas aparecem aqui via JavaScript -->
+            </div>
+        </div>
 
-// NAVEGAÇÃO ENTRE TELAS
-function abrirTelaJogadores() {
-    document.getElementById('tela-principal').classList.remove('ativa');
-    document.getElementById('tela-escolha-jogadores').classList.add('ativa');
-}
+        <!-- MENSAGEM E BOTÕES -->
+        <div class="mensagem-jogo" id="mensagem-jogo">Bem-vindo! Escolha uma carta para começar.</div>
+        
+        <div class="botoes-jogo">
+            <button class="btn btn-truco" onclick="pedirTruco()">TRUCO! 🤫</button>
+            <button class="btn btn-nova" onclick="novaRodada()">Nova Rodada 🔄</button>
+            <button class="btn btn-sair-jogo" onclick="abrirModalDesistir()">Sair ↩️</button>
+        </div>
+    </section>
 
-function voltarParaArena() {
-    document.getElementById('tela-escolha-jogadores').classList.remove('ativa');
-    document.getElementById('tela-jogo').classList.remove('ativo');
-    document.getElementById('tela-principal').classList.add('ativa');
-}
+    <script>
+        // ================= VARIÁVEIS GLOBAIS =================
+        let nomeUsuario = '';
+        let emailUsuario = '';
+        let minhaMao = [];
+        let cartasJogadas = [];
+        let pontosMe = 0;
+        let pontosAdv = 0;
+        let rodadaAtual = 1;
+        let cartaVirada = '';
+        let valorManilha = '';
+        let turnoMeu = true;
+        let baralho = [];
 
-function mostrarModalDesistir() {
-    document.getElementById('modal-desistir').classList.add('ativo');
-}
-function fecharModalDesistir() {
-    document.getElementById('modal-desistir').classList.remove('ativo');
-}
-function desistirPartida() {
-    fecharModalDesistir();
-    meusPontos = 0; pcPontos = 0;
-    voltarParaArena();
-}
+        // DAS CARTAS DO TRUCO
+        const naipes = ['♠', '♥', '♦', '♣'];
+        const valores = ['4', '5', '6', '7', 'Q', 'J', 'K', 'A', '2', '3'];
+        const forcaCartas = { '4':1, '5':2, '6':3, '7':4, 'Q':5, 'J':6, 'K':7, 'A':8, '2':9, '3':10 };
 
-// INICIAR JOGO
-function iniciarJogo(jogadores) {
-    document.getElementById('tela-escolha-jogadores').classList.remove('ativa');
-    document.getElementById('tela-jogo').classList.add('ativo');
-    novaMao();
-}
+        // ================= LOGIN =================
+        function mostrarCadastro() {
+            const titulo = document.getElementById('titulo-form');
+            const botao = document.getElementById('btn-entrar');
+            const rodape = document.getElementById('texto-rodape');
+            const grupoNome = document.getElementById('grupo-nome');
+            
+            if (titulo.textContent === 'Entrar') {
+                titulo.textContent = 'Criar Conta';
+                botao.textContent = 'Criar Conta';
+                grupoNome.style.display = 'block';
+                rodape.innerHTML = 'Já tem conta? <span class="login-link" onclick="mostrarLogin()">Entrar</span>';
+            }
+        }
 
-// LÓGICA DO TRUCO
-function criarBaralho() {
-    baralho = [];
-    for (let c in ordemCartas) for (let n of naipes) baralho.push({ valor: c, naipe: n });
-}
-function embaralhar() {
-    for (let i = baralho.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [baralho[i], baralho[j]] = [baralho[j], baralho[i]];
-    }
-}
-function definirManilhas(vira) {
-    const valores = Object.keys(ordemCartas);
-    let idx = valores.indexOf(vira.valor);
-    let proximo = valores[(idx + 1) % valores.length];
-    manilhas = naipes.map(n => ({ valor: proximo, naipe: n }));
-}
-function valorDaCarta(carta) {
-    for (let m of manilhas)
-        if (m.valor === carta.valor && m.naipe === carta.naipe) return forcaManilha[carta.naipe];
-    return ordemCartas[carta.valor];
-}
-function compararCartas(c1, c2) {
-    let v1 = valorDaCarta(c1), v2 = valorDaCarta(c2);
-    if (v1 > v2) return 1;
-    if (v2 > v1) return -1;
-    return 0;
-}
+        function mostrarLogin() {
+            const titulo = document.getElementById('titulo-form');
+            const botao = document.getElementById('btn-entrar');
+            const rodape = document.getElementById('texto-rodape');
+            const grupoNome = document.getElementById('grupo-nome');
+            
+            titulo.textContent = 'Entrar';
+            botao.textContent = 'Entrar';
+            grupoNome.style.display = 'none';
+            rodape.innerHTML = 'Não tem conta? <span class="login-link" onclick="mostrarCadastro()">Criar conta</span>';
+        }
 
-function novaMao() {
-    if (meusPontos >= 12 || pcPontos >= 12) {
-        alert(meusPontos >= 12 ? `🎉 Parabéns ${nomeUsuario}! Você venceu o jogo!` : '😔 O computador venceu! Tente novamente!');
-        meusPontos = 0; pcPontos = 0;
-    }
-    minhasRodadas = 0; pcRodadas = 0; numeroRodada = 1;
-    minhaCartaJogada = null; pcCartaJogada = null; rodadaEmAndamento = true;
-    criarBaralho(); embaralhar();
-    minhasCartas = baralho.splice(0, 3);
-    pcCartas = baralho.splice(0, 3);
-    cartaVira = baralho.shift();
-    definirManilhas(cartaVira);
-    document.getElementById('carta-vira').innerHTML = cartaVira.valor + '<br>' + cartaVira.naipe;
-    esconderCartasJogadas();
-    exibirMinhasCartas();
-    atualizarPlacar();
-    atualizarInfoRodada();
-    document.getElementById('mensagem').innerHTML = '👆 Clique numa carta para jogar!';
-}
+        function validarEEntrar() {
+            const email = document.getElementById('input-email').value.trim();
+            const nomeInput = document.getElementById('input-nome');
+            const erroEmail = document.getElementById('erro-email');
+            
+            if (!email.includes('@') || !email.includes('.')) {
+                erroEmail.style.display = 'block';
+                return;
+            }
+            erroEmail.style.display = 'none';
+            
+            if (nomeInput.style.display !== 'none') {
+                nomeUsuario = nomeInput.value.trim() || 'Jogador';
+            } else {
+                nomeUsuario = localStorage.getItem('nomeUsuario') || 'Jogador';
+            }
+            emailUsuario = email;
+            localStorage.setItem('nomeUsuario', nomeUsuario);
+            
+            entrarNoJogo();
+        }
 
-function exibirMinhasCartas() {
-    const container = document.getElementById('minhas-cartas');
-    container.innerHTML = '';
-    minhasCartas.forEach((carta, indice) => {
-        const el = document.createElement('div');
-        el.className = 'carta carta-minha';
-        el.innerHTML = `<div>${carta.valor}</div><div style="font-size:14px">${carta.naipe}</div>`;
-        el.onclick = () => jogarMinhaCarta(indice);
-        container.appendChild(el);
-    });
-}
+        function entrarNoJogo() {
+            document.getElementById('tela-login').classList.add('escondida');
+            document.getElementById('cabecalho').classList.add('visivel');
+            document.getElementById('tela-principal').classList.add('ativa');
+            document.getElementById('nome-usuario').textContent = nomeUsuario;
+            document.getElementById('cabecalho-avatar').textContent = nomeUsuario.charAt(0).toUpperCase();
+        }
 
-function esconderCartasJogadas() {
-    document.getElementById('carta-eu-jogada').classList.add('escondido');
-    document.getElementById('carta-op-jogada').classList.add('escondido');
-}
+        function sairDaConta() {
+            document.getElementById('tela-principal').classList.remove('ativa');
+            document.getElementById('tela-truco').classList.remove('ativa');
+            document.getElementById('cabecalho').classList.remove('visivel');
+            document.getElementById('tela-login').classList.remove('escondida');
+            document.getElementById('input-email').value = '';
+            document.getElementById('input-nome').value = '';
+            mostrarLogin();
+        }
 
-function mostrarCartaJogada(elementoId, carta) {
-    const el = document.getElementById(elementoId);
-    el.classList.remove('escondido');
-    el.innerHTML = `<div>${carta.valor}</div><div style="font-size:14px">${carta.naipe}</div>`;
-}
+        // ================= MODAL =================
+        function abrirModalDesistir() {
+            document.getElementById('modal-desistir').classList.add('ativo');
+        }
 
-function atualizarPlacar() {
-    document.getElementById('meus-pontos').textContent = meusPontos;
-    document.getElementById('pc-pontos').textContent = pcPontos;
-    document.getElementById('minhas-rodadas').textContent = `Rodadas: ${minhasRodadas}/3`;
-    document.getElementById('pc-rodadas').textContent = `Rodadas: ${pcRodadas}/3`;
-}
+        function fecharModalDesistir() {
+            document.getElementById('modal-desistir').classList.remove('ativo');
+        }
 
-function atualizarInfoRodada() {
-    document.getElementById('info-rodada').textContent =
-        `📌 Rodada ${numeroRodada} da mão • Melhor de 3`;
-}
+        function desistirPartida() {
+            fecharModalDesistir();
+            document.getElementById('tela-truco').classList.remove('ativa');
+            document.getElementById('tela-principal').classList.add('ativa');
+            resetarJogo();
+        }
 
-function jogarMinhaCarta(indice) {
-    if (!rodadaEmAndamento || minhaCartaJogada) return;
-    minhaCartaJogada = minhasCartas.splice(indice, 1)[0];
-    exibirMinhasCartas();
-    mostrarCartaJogada('carta-eu-jogada', minhaCartaJogada);
-    document.getElementById('mensagem').innerHTML = '🤔 O computador está jogando...';
-    setTimeout(jogadaComputador, 1000);
-}
+        // ================= JOGO DO TRUCO =================
+        function abrirTruco() {
+            document.getElementById('tela-principal').classList.remove('ativa');
+            document.getElementById('tela-truco').classList.add('ativa');
+            iniciarJogo();
+        }
 
-function jogadaComputador() {
-    if (!rodadaEmAndamento || pcCartas.length === 0) return;
-    pcCartaJogada = pcCartas.shift();
-    mostrarCartaJogada('carta-op-jogada', pcCartaJogada);
-    verificarVencedorRodada();
-}
+        function iniciarJogo() {
+            resetarJogo();
+            criarBaralho();
+            embaralhar();
+            distribuirCartas();
+            definirCartaVirada();
+            atualizarTela();
+        }
 
-function verificarVencedorRodada() {
-    rodadaEmAndamento = false;
-    let resultado = compararCartas(minhaCartaJogada, pcCartaJogada);
-    let msg = '';
-    
-    if (resultado === 1) {
-        minhasRodadas++;
-        msg = '✅ Você venceu esta rodada!';
-    } else if (resultado === -1) {
-        pcRodadas++;
-        msg = '❌ O computador venceu esta rodada!';
-    } else {
-        msg = '⚡ Empate! Esta rodada não conta.';
-    }
-    
-    document.getElementById('mensagem').innerHTML = msg;
-    atualizarPlacar();
-    
-    setTimeout(verificarVencedorMao, 1500);
-}
+        function resetarJogo() {
+            pontosMe = 0;
+            pontosAdv = 0;
+            rodadaAtual = 1;
+            minhaMao = [];
+            cartasJogadas = [];
+            baralho = [];
+            turnoMeu = true;
+        }
 
-function verificarVencedorMao() {
-    if (minhasRodadas === 2) {
-        meusPontos += 1;
-        alert('🎉 Você venceu esta mão! +1 ponto');
-        novaMao();
-    } else if (pcRodadas === 2) {
-        pcPontos += 1;
-        alert('😔 O computador venceu esta mão!');
-        novaMao();
-    } else if (minhasCartas.length === 0 && pcCartas.length === 0) {
-        numeroRodada++;
-        minhaCartaJogada = null; pcCartaJogada = null; rodadaEmAndamento = true;
-        esconderCartasJogadas();
-        document.getElementById('mensagem').innerHTML = '👆 Clique numa carta para jogar!';
-        atualizarInfoRodada();
-    } else {
-        rodadaEmAndamento = true;
-        minhaCartaJogada = null; pcCartaJogada = null;
-        document.getElementById('mensagem').innerHTML = '👆 Clique numa carta para jogar a próxima rodada!';
-    }
-}
+        function criarBaralho() {
+            baralho = [];
+            for (let naipe of naipes) {
+                for (let valor of valores) {
+                    baralho.push({ valor, naipe, id: valor + naipe });
+                }
+            }
+        }
 
-function pedirTruco() {
-    if (!rodadaEmAndamento) return;
-    if (confirm('😏 Você pediu TRUCO! O computador aceita?')) {
-        meusPontos += 2;
-        alert('🎉 O computador aceitou! Se você vencer, ganha 2 pontos!');
-    } else {
-        pcPontos += 1;
-        alert('😔 O computador recusou! Ele ganha 1 ponto.');
-        novaMao();
-    }
-}
+        function embaralhar() {
+            for (let i = baralho.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [baralho[i], baralho[j]] = [baralho[j], baralho[i]];
+            }
+        }
 
-// VERIFICAR LOGIN SALVO
-window.onload = function() {
-    const salvo = localStorage.getItem('nomeUsuario');
-    if (salvo) {
-        nomeUsuario = salvo;
-        document.getElementById('input-nome').value = salvo;
-    }
-};
-</script>
-</body>
-</html>
+        function distribuirCartas() {
+            minhaMao = [];
+            for (let i = 0; i < 3; i++) {
+                minhaMao.push(baralho.pop());
+            }
+        }
+
+        function definirCartaVirada() {
+            cartaVirada = baralho.pop();
+            const idx = valores.indexOf(cartaVirada.valor);
+            valorManilha = valores[(idx + 1) % 10];
+            document.getElementById('carta-vira-conteudo').textContent = cartaVirada.valor + cartaVirada.naipe;
+        }
+
+        function jogarCarta(indice) {
+            if (!turnoMeu) {
+                atualizarMensagem('Não é seu turno!');
+                return;
+            }
+            const carta = minhaMao[indice];
+            cartasJogadas.push({ jogador: 'eu', carta: carta });
+            minhaMao.splice(indice, 1);
+            turnoMeu = false;
+            atualizarTela();
+            atualizarMensagem(`Você jogou: ${carta.valor}${carta.naipe}`);
+            
+            setTimeout(() => {
+                jogadaAdversario();
+            }, 1200);
+        }
+
+        function jogadaAdversario() {
+            if (minhaMao.length === 0) return;
+            
+            const cartaAdv = baralho.pop() || { valor: valores[Math.floor(Math.random()*valores.length)], naipe: naipes[Math.floor(Math.random()*naipes.length)] };
+            cartasJogadas.push({ jogador: 'adv', carta: cartaAdv });
+            atualizarMensagem(`Adversário jogou: ${cartaAdv.valor}${cartaAdv.naipe}`);
+            determinarVencedorRodada();
+        }
+
+        function determinarVencedorRodada() {
+            const minhaJogada = cartasJogadas.find(c => c.jogador === 'eu');
+            const advJogada = cartasJogadas.find(c => c.jogador === 'adv');
+            
+            if (!minhaJogada || !advJogada) return;
+            
+            const minhaForca = getForca(minhaJogada.carta);
+            const advForca = getForca(advJogada.carta);
+            
+            if (minhaForca > advForca) {
+                pontosMe++;
+                atualizarMensagem('🎉 Você venceu esta rodada!');
+            } else if (advForca > minhaForca) {
+                pontosAdv++;
+                atualizarMensagem('😔 Adversário venceu esta rodada!');
+            } else {
+                atualizarMensagem('🤝 Empate!');
+            }
+            
+            cartasJogadas = [];
+            rodadaAtual++;
+            
+            if (rodadaAtual > 3) {
+                verificarVencedorPartida();
+            } else {
+                setTimeout(() => {
+                    distribuirCartas();
+                    turnoMeu = true;
+                    atualizarTela();
+                    atualizarMensagem(`Rodada ${rodadaAtual} — é sua vez!`);
+                }, 2000);
+            }
+        }
+
+        function getForca(carta) {
+            if (carta.valor === valorManilha) return 15;
+            return forcaCartas[carta.valor];
+        }
+
+        function verificarVencedorPartida() {
+            if (pontosMe > pontosAdv) {
+                atualizarMensagem('🏆 PARABÉNS! Você venceu a partida!');
+            } else if (pontosAdv > pontosMe) {
+                atualizarMensagem('😞 Adversário venceu a partida! Tente novamente.');
+            } else {
+                atualizarMensagem('🤝 Partida empatada!');
+            }
+        }
+
+        function novaRodada() {
+            rodadaAtual = 1;
+            pontosMe = 0;
+            pontosAdv = 0;
+            cartasJogadas = [];
+            iniciarJogo();
+            atualizarMensagem('🔄 Nova partida iniciada! Boa sorte!');
+        }
+
+        function pedirTruco() {
+            atualizarMensagem('🤫 TRUCO! — Aceita? (sim/não)');
+        }
+
+        function atualizarMensagem(texto) {
+            document.getElementById('mensagem-jogo').textContent = texto;
+        }
+
+        function atualizarTela() {
+            // Placar
+            document.getElementById('pontos-meu').textContent = pontosMe;
+            document.getElementById('pontos-adv').textContent = pontosAdv;
+            document.getElementById('num-rodada').textContent = rodadaAtual;
+            document.getElementById('status-jogo').textContent = turnoMeu ? 'Seu turno — jogue uma carta!' : 'Aguardando adversário...';
+            
+            // Minhas cartas
+            const container = document.getElementById('minhas-cartas-mao');
+            container.innerHTML = '';
+            minhaMao.forEach((carta, idx) => {
+                const el = document.createElement('div');
+                el.className = 'carta carta-minha';
+                el.innerHTML = `<span>${carta.valor}</span><span style="font

@@ -127,18 +127,41 @@
         </p>
     </div>
 
-    <div id="tela-jogo" class="tela">
+      <div id="tela-jogo" class="tela">
         <span class="voltar" onclick="mostrarTela('tela-principal')">← Voltar aos Jogos</span>
-        <h2 style="color: #d4af37; text-align: center; margin-bottom: 20px;" id="jogo-nome">Jogo</h2>
-        
-        <div style="text-align: center; padding: 40px 20px;">
-            <div style="font-size: 80px; margin-bottom: 20px;" id="jogo-icone">🎮</div>
-            <p style="color: #aaa; font-size: 18px; margin-bottom: 30px;">Em desenvolvimento...</p>
-            <p style="color: #666; font-size: 14px;">Em breve você poderá jogar online com seus amigos!</p>
-            
-            <button class="btn btn-dourado" style="margin-top: 40px;" onclick="alert('Partida iniciada! Em breve com pessoas de verdade! 🎉')">
-                ▶️ Jogar Agora
-            </button>
+        <h2 style="color: #d4af37; text-align: center; margin-bottom: 10px;" id="jogo-nome">Jogo</h2>
+        <p style="text-align:center; color:#888; margin-bottom:20px;" id="jogo-placar">Você: 0 x 0 Computador</p>
+
+        <!-- Tela Truco -->
+        <div id="area-truco" style="display:none;">
+            <div style="background:#1a1a1a; border-radius:10px; padding:15px; margin-bottom:15px;">
+                <p style="color:#888; font-size:14px;">🖥️ Computador</p>
+                <div id="cartas-oponente" style="font-size:40px; margin:10px 0;">🃏 🃏 🃏</div>
+            </div>
+
+            <div style="background:#1a1a1a; border-radius:10px; padding:15px; margin-bottom:15px;">
+                <p style="color:#888; font-size:14px;">🙋 Você</p>
+                <div id="cartas-jogador" style="font-size:45px; margin:10px 0;"></div>
+                <p id="valor-mano" style="color:#d4af37; font-size:14px; min-height:20px;"></p>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:20px;">
+                <button class="btn btn-dourado" style="padding:10px 15px; font-size:15px;" onclick="jogarCarta(0)">🃏 Jogar Carta 1</button>
+                <button class="btn btn-dourado" style="padding:10px 15px; font-size:15px;" onclick="jogarCarta(1)">🃏 Jogar Carta 2</button>
+                <button class="btn btn-dourado" style="padding:10px 15px; font-size:15px;" onclick="jogarCarta(2)">🃏 Jogar Carta 3</button>
+            </div>
+            <div style="display:flex; gap:10px; justify-content:center; margin-top:15px;">
+                <button class="btn btn-transparente" style="padding:10px 20px; font-size:15px;" onclick="pedirTruco()">⚔️ Truco!</button>
+                <button class="btn btn-transparente" style="padding:10px 20px; font-size:15px;" onclick="novaRodada()">🔄 Nova Rodada</button>
+            </div>
+            <p id="mensagem-truco" style="color:#aaa; margin-top:15px; text-align:center;"></p>
+        </div>
+
+        <!-- Tela Dominó -->
+        <div id="area-domino" style="display:none; text-align:center; padding:20px;">
+            <div style="font-size:50px; margin-bottom:20px;">🁣 🁫 🁡</div>
+            <p style="color:#aaa; margin-bottom:20px;">O jogo de Dominó está chegando!</p>
+            <button class="btn btn-dourado" onclick="alert('Em breve! 🀄')">🔔 Avise quando pronto</button>
         </div>
     </div>
    
@@ -215,6 +238,104 @@
                 mostrarTela('tela-principal');
             }
         };
-    </script>
+        // ========== JOGO DE TRUCO ==========
+        const cartasNomes = ['4', '5', '6', '7', 'Q', 'J', 'K', 'A', '2', '3'];
+        const naipes = ['♦', '♥', '♠', '♣'];
+        const valores = {'4':4,'5':5,'6':6,'7':7,'Q':8,'J':9,'K':10,'A':11,'2':12,'3':13};
+        
+        let cartasJogador = [];
+        let cartasOponente = [];
+        let pontosJogador = 0;
+        let pontosOponente = 0;
+        let rodadaAtiva = false;
+
+        function abrirJogo(nomeJogo) {
+            document.getElementById('jogo-nome').textContent = nomeJogo;
+            document.getElementById('area-truco').style.display = 'none';
+            document.getElementById('area-domino').style.display = 'none';
+            
+            if (nomeJogo === 'Truco') {
+                document.getElementById('area-truco').style.display = 'block';
+                document.getElementById('jogo-placar').style.display = 'block';
+                novaRodada();
+            } else if (nomeJogo === 'Dominó') {
+                document.getElementById('area-domino').style.display = 'block';
+                document.getElementById('jogo-placar').style.display = 'none';
+            }
+            
+            mostrarTela('tela-jogo');
+        }
+
+        function embaralhar(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function criarBaralho() {
+            let baralho = [];
+            for (let n of naipes) {
+                for (let c of cartasNomes) {
+                    baralho.push({ carta: c, naipe: n, valor: valores[c] });
+                }
+            }
+            return embaralhar(baralho);
+        }
+
+        function atualizarPlacar() {
+            document.getElementById('jogo-placar').textContent = `Você: ${pontosJogador} x ${pontosOponente} Computador`;
+        }
+
+        function novaRodada() {
+            let baralho = criarBaralho();
+            cartasJogador = baralho.slice(0, 3);
+            cartasOponente = baralho.slice(3, 6);
+            
+            let cartasVisiveis = cartasJogador.map(c => c.carta + c.naipe).join('  ');
+            document.getElementById('cartas-jogador').textContent = cartasVisiveis;
+            document.getElementById('cartas-oponente').textContent = '🃏 🃏 🃏';
+            document.getElementById('mensagem-truco').textContent = 'Sua vez! Escolha uma carta para jogar.';
+            document.getElementById('valor-mano').textContent = '';
+            rodadaAtiva = true;
+            atualizarPlacar();
+        }
+
+        function jogarCarta(indice) {
+            if (!rodadaAtiva) {
+                document.getElementById('mensagem-truco').textContent = 'Clique em "Nova Rodada" primeiro!';
+                return;
+            }
+
+            let minhaCarta = cartasJogador[indice];
+            let cartaComp = cartasOponente[Math.floor(Math.random() * 3)];
+            
+            let valorM = minhaCarta.valor;
+            let valorC = cartaComp.valor;
+            
+            let resultado = '';
+            if (valorM > valorC) {
+                pontosJogador++;
+                resultado = `✅ Você ganhou! Sua ${minhaCarta.carta}${minhaCarta.naipe} > ${cartaComp.carta}${cartaComp.naipe}`;
+            } else if (valorM < valorC) {
+                pontosOponente++;
+                resultado = `❌ Você perdeu! ${cartaComp.carta}${cartaComp.naipe} > sua ${minhaCarta.carta}${minhaCarta.naipe}`;
+            } else {
+                resultado = `🤝 Empate! ${minhaCarta.carta}${minhaCarta.naipe} = ${cartaComp.carta}${cartaComp.naipe}`;
+            }
+
+            document.getElementById('cartas-oponente').textContent = cartaComp.carta + cartaComp.naipe;
+            document.getElementById('cartas-jogador').textContent = minhaCarta.carta + minhaCarta.naipe;
+            document.getElementById('mensagem-truco').textContent = resultado;
+            rodadaAtiva = false;
+            atualizarPlacar();
+        }
+
+        function pedirTruco() {
+            document.getElementById('mensagem-truco').textContent = '⚔️ TRUCO!!! 🔥 (Em breve: pode aceitar ou recusar!)';
+        }
+    
+</script>
 </body>
 </html>

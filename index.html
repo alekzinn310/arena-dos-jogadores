@@ -97,15 +97,15 @@
         
         <h3 style="color: #fff;">🎮 Escolha seu jogo</h3>
         <div class="grade-jogos">
-            <div class="card-jogo">
+                          <div class="card-jogo" onclick="abrirJogo('Truco')">
                 <div class="icone-jogo">🃏</div>
                 <div class="nome-jogo">Truco</div>
             </div>
-            <div class="card-jogo">
+            <div class="card-jogo" onclick="abrirJogo('Dominó')">
                 <div class="icone-jogo">🀄</div>
                 <div class="nome-jogo">Dominó</div>
             </div>
-        </div>
+  </div>
 
         <div style="margin-top: 40px; display: flex; gap: 10px;">
             <button class="btn btn-transparente" style="flex:1;" onclick="mostrarPerfil()">👤 Meu Perfil</button>
@@ -127,7 +127,22 @@
         </p>
     </div>
 
-    <script>
+    <div id="tela-jogo" class="tela">
+        <span class="voltar" onclick="mostrarTela('tela-principal')">← Voltar aos Jogos</span>
+        <h2 style="color: #d4af37; text-align: center; margin-bottom: 20px;" id="jogo-nome">Jogo</h2>
+        
+        <div style="text-align: center; padding: 40px 20px;">
+            <div style="font-size: 80px; margin-bottom: 20px;" id="jogo-icone">🎮</div>
+            <p style="color: #aaa; font-size: 18px; margin-bottom: 30px;">Em desenvolvimento...</p>
+            <p style="color: #666; font-size: 14px;">Em breve você poderá jogar online com seus amigos!</p>
+            
+            <button class="btn btn-dourado" style="margin-top: 40px;" onclick="alert('Partida iniciada! Em breve com pessoas de verdade! 🎉')">
+                ▶️ Jogar Agora
+            </button>
+        </div>
+    </div>
+   
+ <script>
         // Versão simples primeiro — sem precisar do Supabase configurado
         function mostrarTela(nomeTela) {
             document.querySelectorAll('.tela').forEach(t => t.classList.remove('ativa'));
@@ -181,6 +196,12 @@
             document.getElementById('perfil-email').textContent = email;
             mostrarTela('tela-perfil');
         }
+
+        function abrirJogo(nomeJogo) {
+            document.getElementById('jogo-nome').textContent = nomeJogo;
+            mostrarTela('tela-jogo');
+        }
+
 
         function sair() {
             localStorage.removeItem('usuario');
